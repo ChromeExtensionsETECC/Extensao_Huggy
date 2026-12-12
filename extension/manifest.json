@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Huggy Modern UI",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "homepage_url": "https://github.com/ChromeExtensionsETECC/Extensao_Huggy",
   "icons": {
     "16": "icons/icon16.png",
@@ -9,22 +9,63 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
+  "action": {
+    "default_title": "Huggy Modern UI",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://raw.githubusercontent.com/ChromeExtensionsETECC/*"
+  ],
   "description": "Visual moderno para a Huggy: modo escuro, balões de chat arredondados, ondas nos áudios, contatos em cards e relatórios renovados.",
   "content_scripts": [
     {
-      "matches": ["https://www.huggy.app/*", "https://*.huggy.app/*", "https://*.huggy.io/*"],
-      "css": ["content.css", "login.css"],
-      "js": ["theme.js"],
+      "matches": [
+        "https://www.huggy.app/*",
+        "https://*.huggy.app/*",
+        "https://*.huggy.io/*"
+      ],
+      "css": [
+        "content.css",
+        "login.css"
+      ],
+      "js": [
+        "theme.js"
+      ],
       "run_at": "document_start"
     },
     {
-      "matches": ["https://www.huggy.app/*", "https://*.huggy.app/*", "https://*.huggy.io/*"],
-      "js": ["contacts.js", "audio-wave.js"],
+      "matches": [
+        "https://www.huggy.app/*",
+        "https://*.huggy.app/*",
+        "https://*.huggy.io/*"
+      ],
+      "js": [
+        "contacts.js",
+        "audio-wave.js"
+      ],
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://*.huggy.app/*"],
-      "js": ["changelog.js", "login.js"],
+      "matches": [
+        "https://*.huggy.app/*"
+      ],
+      "js": [
+        "changelog.js",
+        "login.js"
+      ],
       "run_at": "document_idle"
     }
   ]

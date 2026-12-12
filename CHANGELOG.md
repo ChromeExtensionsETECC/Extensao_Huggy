@@ -5,6 +5,17 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 O mesmo histórico aparece dentro da extensão, no card "Novidades" da tela de login (`extension/changelog.js`).
 
+## [1.1.0] — 2026-12-12
+
+### Adicionado
+- **Popup da extensão** (clique no ícone): mostra a versão instalada, consulta o GitHub e tem o botão **Verificar agora**.
+- **Aviso de versão nova**: selo vermelho no ícone da extensão e banner no popup. A verificação é automática, a cada 6 horas e ao abrir o navegador.
+- **Atualizar agora**: página `update.html` que baixa `Huggy-Modern-UI.zip` do GitHub, grava os arquivos na pasta da extensão e recarrega sozinha. Na primeira vez o Chrome pede para escolher a pasta da extensão; depois ela fica lembrada.
+- Permissões `storage` e `alarms` e acesso a `raw.githubusercontent.com/ChromeExtensionsETECC` (somente leitura do repositório).
+
+### Observação
+- Quem está na 1.0.x precisa atualizar **uma última vez** do jeito antigo (instalador ou `.zip`). Daí em diante, as atualizações são pelo popup.
+
 ## [1.0.1] — 2026-12-12
 
 ### Corrigido
@@ -60,6 +71,7 @@ Primeira versão.
 - Contatos em cards ou tabela e botão "Ocultar sem nome".
 - Chat: busca, balões, campo de mensagem e modais redesenhados.
 
-[1.0.1]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/ca7d1d3...HEAD
+[1.1.0]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/fdaace8...HEAD
+[1.0.1]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/ca7d1d3...fdaace8
 [1.0.0]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/4fb96fb...c1ee8d7
 [0.3.0]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/commit/4fb96fb

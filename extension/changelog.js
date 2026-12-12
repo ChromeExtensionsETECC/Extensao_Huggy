@@ -3,6 +3,16 @@
 // (loaded antes do login.js, no mesmo content script)
 window.HG_CHANGELOG = [
   {
+    version: '1.1.0',
+    date: '2026-12-12',
+    title: 'Atualização pela própria extensão',
+    items: [
+      'Popup da extensão com a versão instalada e botão "Verificar agora"',
+      'Aviso (selo no ícone e no popup) quando há versão nova no GitHub',
+      'Botão "Atualizar agora": baixa e instala a versão nova sem baixar a pasta manualmente',
+    ],
+  },
+  {
     version: '1.0.1',
     date: '2026-12-12',
     title: 'Correções no modal de mensagem',

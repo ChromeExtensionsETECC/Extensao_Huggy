@@ -1,0 +1,15 @@
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #f1eeff; background: radial-gradient(circle at 20% 10%, #2b2058, #120f24 60%); }
+main { width: min(560px, 92vw); padding: 32px; border-radius: 20px; background: rgba(27,23,48,.9); border: 1px solid rgba(170,150,255,.3); text-align: center; }
+h1 { margin: 10px 0 4px; font-size: 22px; }
+.lead { color: #d6d3e8; margin: 0 0 18px; }
+.passos { text-align: left; color: #d6d3e8; padding-left: 22px; }
+code { background: rgba(170,150,255,.16); padding: 1px 6px; border-radius: 6px; }
+.acoes { display: flex; gap: 10px; justify-content: center; margin: 22px 0 10px; }
+button { padding: 11px 20px; border-radius: 12px; border: 1px solid rgba(170,150,255,.4); background: transparent; color: #f1eeff; font: inherit; cursor: pointer; }
+button:hover { background: rgba(170,150,255,.16); }
+button.primary { border: 0; background: linear-gradient(135deg, #e0457b, #7a4dff); font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+.msg { min-height: 24px; margin: 8px 0; }
+.msg.err { color: #ffb4b4; } .msg.ok { color: #8be0b4; }
+.nota { color: #bbb6d7; font-size: 12.5px; }

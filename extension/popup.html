@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Huggy Modern UI</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="40" height="40">
+    <div>
+      <h1>Huggy Modern UI</h1>
+      <p id="ver">Versão …</p>
+    </div>
+  </header>
+
+  <section id="status" class="card">Verificando atualizações…</section>
+
+  <div class="actions">
+    <button id="update" class="primary" hidden>Atualizar agora</button>
+    <button id="check">Verificar agora</button>
+  </div>
+
+  <footer>
+    <a id="changes" href="#">O que mudou</a>
+    <a id="repo" href="#">GitHub</a>
+  </footer>
+  <script src="update-core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Atualizar Huggy Modern UI</title>
+<link rel="stylesheet" href="update.css">
+</head>
+<body>
+<main>
+  <img src="icons/icon128.png" alt="" width="72" height="72">
+  <h1>Atualizar Huggy Modern UI</h1>
+  <p id="resumo" class="lead">Verificando a versão mais recente…</p>
+
+  <ol class="passos">
+    <li>Clique em <b>Atualizar agora</b>.</li>
+    <li>Na primeira vez, o Chrome pede a <b>pasta da extensão</b>: escolha a mesma pasta que você carregou em <code>chrome://extensions</code> (a que contém o arquivo <code>manifest.json</code>) e confirme em <b>Editar arquivos</b>.</li>
+    <li>A extensão baixa a versão nova do GitHub, grava os arquivos nessa pasta e recarrega sozinha.</li>
+  </ol>
+
+  <div class="acoes">
+    <button id="go" class="primary" disabled>Atualizar agora</button>
+    <button id="troca" hidden>Escolher outra pasta</button>
+  </div>
+  <p id="msg" class="msg"></p>
+  <p class="nota">Os arquivos vêm de <code>github.com/ChromeExtensionsETECC/Extensao_Huggy</code>. Depois de atualizar, atualize a página da Huggy (F5).</p>
+</main>
+<script src="update-core.js"></script>
+<script src="update.js"></script>
+</body>
+</html>
