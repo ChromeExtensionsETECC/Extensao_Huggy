@@ -33,14 +33,43 @@ Pronto: abra a [Huggy](https://www.huggy.app) (ou atualize com `F5`) e use o int
 
 > Se o repositório for privado, é preciso estar logado no GitHub com uma conta que tenha acesso à organização.
 
-### Prefere instalar manualmente (qualquer sistema)?
+Precisa de mais detalhes ou usa macOS/Linux? Veja o [passo a passo completo](#instalação-passo-a-passo).
 
-1. Baixe o [`Huggy-Modern-UI.zip`](Huggy-Modern-UI.zip) (na página do arquivo, clique em **Download raw file**, o ícone de seta para baixo).
-2. Extraia em um lugar **fixo**, por exemplo `C:\Extensoes\Huggy-Modern-UI`.
-   **Não apague nem mova essa pasta depois:** o Chrome lê a extensão diretamente dela.
-3. Abra `chrome://extensions`, ligue **Modo do desenvolvedor**, clique em **Carregar sem compactação** e selecione a pasta extraída (a que contém o `manifest.json`).
+---
 
-A pasta [`extension/`](extension) deste repositório também já é a extensão pronta para carregar, sem precisar extrair nada.
+## Instalação passo a passo
+
+Funciona no **Google Chrome**, **Microsoft Edge**, **Brave** e outros navegadores baseados em Chromium, em Windows, macOS e Linux. O instalador `.bat` é só para Windows; nos outros sistemas, use o caminho manual.
+
+### Opção 1 — Instalador para Windows (mais fácil)
+
+1. **Baixe o repositório.** Nesta página, clique no botão verde **Code** → **Download ZIP**. (Com git: `git clone https://github.com/ChromeExtensionsETECC/Extensao_Huggy.git`.)
+2. **Extraia o ZIP.** Clique com o botão direito no arquivo → **Extrair tudo…**. Pode ser em qualquer pasta, ela só é usada na instalação.
+3. **Execute o instalador.** Dentro da pasta extraída, dê dois cliques em `Instalar-Huggy-Modern-UI.bat`.
+   - O Windows pode mostrar um aviso por ser um arquivo baixado: clique em **Mais informações** → **Executar mesmo assim**. O script só copia a pasta `extension` para `C:\Users\<seu usuário>\Extensoes\Huggy-Modern-UI`, copia esse caminho para a área de transferência e abre o Chrome; você pode abri-lo no Bloco de Notas antes para conferir.
+4. **No Chrome (ele abre em `chrome://extensions`):**
+   1. Ligue a chave **Modo do desenvolvedor**, no canto superior direito.
+   2. Clique em **Carregar sem compactação**.
+   3. Na janela que abrir, clique na barra de endereço da janela, cole o caminho com `Ctrl+V`, tecle Enter e clique em **Selecionar pasta**.
+5. **Confira.** O cartão **Huggy Modern UI 1.0.0**, com o ícone roxo e rosa, aparece na lista, ativado.
+6. **Use.** Abra a [Huggy](https://www.huggy.app) (ou atualize com `F5`). Para trocar o tema, use o interruptor de sol e lua no menu lateral esquerdo, logo acima do ícone de ajuda.
+
+> A pasta `C:\Users\<seu usuário>\Extensoes\Huggy-Modern-UI` **não pode ser apagada nem movida** depois: o Chrome lê a extensão diretamente dela. A pasta que você baixou e extraiu no passo 2 pode ser apagada.
+
+### Opção 2 — Instalação manual (qualquer sistema)
+
+1. Baixe o [`Huggy-Modern-UI.zip`](Huggy-Modern-UI.zip): abra o arquivo no GitHub e clique em **Download raw file** (ícone de seta para baixo, no canto superior direito).
+2. Extraia em um lugar **fixo**, por exemplo `C:\Extensoes\Huggy-Modern-UI` (Windows) ou `~/Extensoes/Huggy-Modern-UI` (macOS e Linux).
+3. No navegador, abra `chrome://extensions` (no Edge, `edge://extensions`; no Brave, `brave://extensions`).
+4. Ligue o **Modo do desenvolvedor**.
+5. Clique em **Carregar sem compactação** e selecione a pasta extraída, **a que contém o arquivo `manifest.json`** (não uma pasta acima dela).
+6. Confira o cartão **Huggy Modern UI 1.0.0** e atualize a página da Huggy com `F5`.
+
+### Opção 3 — Direto da pasta do repositório (para quem desenvolve)
+
+Clone o repositório e, em `chrome://extensions`, use **Carregar sem compactação** apontando para a pasta [`extension/`](extension). Ao editar um arquivo, clique no ícone de recarregar (seta circular) no cartão da extensão e atualize a página da Huggy.
+
+> Se o repositório for privado, é preciso estar logado no GitHub com uma conta que tenha acesso à organização.
 
 ---
 
@@ -64,7 +93,55 @@ Em `chrome://extensions`, clique em **Remover** no cartão da extensão.
 
 O arquivo [`Huggy-Modern-UI.zip`](Huggy-Modern-UI.zip), na raiz do repositório, é sempre uma cópia da versão mais recente. Cada versão fica em `downloads/vX.Y.Z/`, com o `.zip` daquela versão e o seu `manual_resumido.txt`.
 
-## Histórico de mudanças
+## Tecnologias (stack)
+
+A extensão é propositalmente simples: **sem build, sem dependências e sem servidor**. O código que está na pasta `extension/` é o código que o navegador executa.
+
+| Camada | O que é usado |
+|--------|---------------|
+| Plataforma | **Extensão Chrome Manifest V3**, só com *content scripts* (sem service worker, sem `permissions` e sem acesso a abas ou histórico) |
+| Linguagens | **JavaScript** puro (ES2020+, sem frameworks) e **CSS** puro |
+| Tema claro e escuro | Variáveis CSS (`--hg-*`) trocadas por um atributo `data-hg-theme` no `<html>`; escolha salva em `localStorage` |
+| Seletores modernos | `:is()`, `:has()`, `:not()` e `[class*=…]` (a Huggy gera nomes de classe com hash, que mudam a cada deploy) |
+| Reagir à página | `MutationObserver`, porque a Huggy é uma aplicação de página única que redesenha a tela o tempo todo |
+| Forma de onda dos áudios | **Web Audio API** (`decodeAudioData`) para analisar o áudio e **Canvas 2D** para desenhar a onda; `fetch` na mesma URL que a Huggy já usa |
+| Tipografia | *Plus Jakarta Sans* (Google Fonts) |
+| Ícone | Gerado com **Python** (Pillow e NumPy): degradê, brilho de vidro, sombra e profundidade |
+| Versionamento e distribuição | **Git** e **GitHub**; pacotes `.zip` por versão em `downloads/` e instalador `.bat` para Windows |
+
+Arquivos principais de `extension/`:
+
+| Arquivo | Função |
+|---------|--------|
+| `manifest.json` | Declaração da extensão, ícones, páginas em que atua e ordem dos scripts |
+| `content.css` | Tema claro e escuro do painel (home, contatos, chat, modais, Analítico) |
+| `theme.js` | Interruptor de tema no menu lateral e persistência da escolha |
+| `contacts.js` | Contatos em tabela ou cards e botão "Ocultar sem nome" |
+| `audio-wave.js` | Forma de onda dos áudios do chat (silêncio e estouro) |
+| `login.css`, `login.js`, `changelog.js` | Tela de login renovada e card "Novidades" |
+| `icons/` | Ícones de 16, 32, 48 e 128 px |
+
+## Inteligência artificial
+
+- **A extensão não usa IA ao ser executada.** Ela roda 100% no seu navegador e não chama nenhuma API de modelo de linguagem.
+- **Desenvolvimento assistido por IA:** as versões **0.3.0** e **1.0.0** foram desenvolvidas com o **Claude Code** (aplicativo desktop da Anthropic), usando o modelo **Claude Sonnet 5.5** (`claude-sonnet-5-5`). A IA ajudou a inspecionar a página da Huggy no navegador, medir o contraste dos textos, escrever e testar o CSS e o JavaScript, gerar o ícone e preparar os pacotes. O produto final foi conferido visualmente na própria Huggy.
+- Os testes foram feitos por inspeção da página aberta (contraste de cores, capturas de tela e execução do código na página), sem suíte de testes automatizados.
+
+## Estrutura do repositório
+
+```text
+Extensao_Huggy/
+├── extension/                       # a extensão (esta pasta pode ser carregada direto no Chrome)
+├── downloads/                       # pacote .zip e manual de cada versão (vX.Y.Z)
+├── Huggy-Modern-UI.zip              # cópia da versão mais recente
+├── Instalar-Huggy-Modern-UI.bat     # instalador para Windows
+├── CHANGELOG.md                     # histórico completo de mudanças
+└── README.md
+```
+
+## Changelog
+
+Resumo das últimas versões. O histórico completo está em [`CHANGELOG.md`](CHANGELOG.md).
 
 ### 1.0.0 — 12/12/2026
 - Primeira versão estável.
