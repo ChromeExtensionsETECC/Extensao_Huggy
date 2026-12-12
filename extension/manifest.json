@@ -1,7 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Huggy Modern UI",
-  "version": "0.2.0",
+  "version": "0.3.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "description": "Deixa a interface da Huggy mais moderna e agradável de usar, com modo claro e escuro.",
   "content_scripts": [
     {
@@ -12,7 +18,7 @@
     },
     {
       "matches": ["https://www.huggy.app/*", "https://*.huggy.app/*", "https://*.huggy.io/*"],
-      "js": ["contacts.js"],
+      "js": ["contacts.js", "audio-wave.js"],
       "run_at": "document_idle"
     },
     {

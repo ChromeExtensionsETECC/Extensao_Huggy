@@ -17,12 +17,19 @@ Ela só atua nas páginas da Huggy (`huggy.app`) e não coleta nem envia nenhum 
 
 | Versão | Data | Download | Manual |
 |--------|------|----------|--------|
-| **0.2.0** (mais recente) | 28/11/2026 | [`Huggy-Modern-UI-v0.2.0.zip`](downloads/v0.2.0/Huggy-Modern-UI-v0.2.0.zip) | [`manual_resumido.txt`](downloads/v0.2.0/manual_resumido.txt) |
+| **0.3.0** (mais recente) | 12/12/2026 | [`Huggy-Modern-UI-v0.3.0.zip`](downloads/v0.3.0/Huggy-Modern-UI-v0.3.0.zip) | [`manual_resumido.txt`](downloads/v0.3.0/manual_resumido.txt) |
+| 0.2.0 | 28/11/2026 | [`Huggy-Modern-UI-v0.2.0.zip`](downloads/v0.2.0/Huggy-Modern-UI-v0.2.0.zip) | [`manual_resumido.txt`](downloads/v0.2.0/manual_resumido.txt) |
 | 0.1.0  | 25/11/2026 | [`Huggy-Modern-UI-v0.1.0.zip`](downloads/v0.1.0/Huggy-Modern-UI-v0.1.0.zip) | [`manual_resumido.txt`](downloads/v0.1.0/manual_resumido.txt) |
 
 Cada versão fica em `downloads/vX.Y.Z/`, com o `.zip` daquela versão e o seu `manual_resumido.txt`.
 
 ## Histórico de mudanças
+
+### 0.3.0 — 12/12/2026
+- Forma de onda nos áudios do chat, mostrando silêncios e trechos estourados antes do play; o balão cresce com a duração do áudio, até um limite.
+- Balões do chat mais arredondados, no estilo do WhatsApp novo.
+- Textos ilegíveis do tema escuro corrigidos (contatos, chat e menu lateral direito).
+- Ícone da extensão.
 
 ### 0.2.0 — 28/11/2026
 - Tela de login renovada, com visual moderno e temas claro e escuro.
@@ -45,15 +52,15 @@ Escolha **uma** das opções:
 
 **Opção A — direto pelo GitHub (mais simples)**
 
-1. Abra a pasta [`downloads/v0.2.0`](downloads/v0.2.0) neste repositório.
-2. Clique em `Huggy-Modern-UI-v0.2.0.zip`.
+1. Abra a pasta [`downloads/v0.3.0`](downloads/v0.3.0) neste repositório.
+2. Clique em `Huggy-Modern-UI-v0.3.0.zip`.
 3. Clique no botão **Download raw file** (ícone de seta para baixo, no canto superior direito do arquivo).
 
 **Opção B — baixar o repositório inteiro**
 
 1. Na página principal do repositório, clique no botão verde **Code**.
 2. Clique em **Download ZIP**.
-3. Extraia esse arquivo e pegue o `.zip` da extensão dentro de `downloads/v0.2.0/`.
+3. Extraia esse arquivo e pegue o `.zip` da extensão dentro de `downloads/v0.3.0/`.
 
 **Opção C — usando git**
 
@@ -61,7 +68,7 @@ Escolha **uma** das opções:
 git clone https://github.com/ChromeExtensionsETECC/Extensao_Huggy.git
 ```
 
-O `.zip` fica em `Extensao_Huggy/downloads/v0.2.0/`. A pasta `Extensao_Huggy/extension/` também já contém a extensão pronta para carregar, sem precisar extrair nada.
+O `.zip` fica em `Extensao_Huggy/downloads/v0.3.0/`. A pasta `Extensao_Huggy/extension/` também já contém a extensão pronta para carregar, sem precisar extrair nada.
 
 > Se o repositório for privado, é preciso estar logado no GitHub com uma conta que tenha acesso à organização.
 
@@ -92,7 +99,7 @@ Dentro da pasta extraída devem estar os arquivos `manifest.json`, `content.css`
 
 ## Atualizar para uma versão nova
 
-(vale também para sair da 0.1.0 e ir para a 0.2.0)
+(vale também para sair da 0.1.0 e ir para a 0.3.0)
 
 1. Baixe o `.zip` da versão nova (passo 1 acima) e extraia.
    Você pode sobrescrever a pasta antiga (com o Chrome fechado) ou usar uma pasta nova.
@@ -109,7 +116,7 @@ Em `chrome://extensions`, clique em **Remover** no cartão da extensão.
 | Sintoma | O que fazer |
 |---------|-------------|
 | Nada mudou na Huggy | Atualize a página (`F5`) e confira, em `chrome://extensions`, se a extensão está **ativada**. |
-| A tela de login continua como antes | Confirme que você carregou a versão **0.2.0** (o número aparece no cartão da extensão em `chrome://extensions`) e recarregue a extensão. |
+| A tela de login continua como antes | Confirme que você carregou a versão **0.3.0** (o número aparece no cartão da extensão em `chrome://extensions`) e recarregue a extensão. |
 | Erro *"Arquivo de manifesto ausente ou ilegível"* | Você selecionou a pasta errada. Escolha a pasta que contém o `manifest.json` diretamente, não uma pasta acima dela. |
 | A extensão sumiu depois de mover a pasta | Carregue-a novamente (passo 3). |
 | Algo ficou estranho depois de uma atualização da Huggy | A extensão depende de nomes internos da página, que a Huggy pode mudar. Avise quem mantém a extensão para ajustar. |

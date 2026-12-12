@@ -3,6 +3,18 @@
 // (loaded antes do login.js, no mesmo content script)
 window.HG_CHANGELOG = [
   {
+    version: '0.3.0',
+    date: '2026-12-12',
+    title: 'Áudios com forma de onda e ajustes no tema escuro',
+    items: [
+      'Forma de onda nos áudios do chat, com silêncios e trechos estourados',
+      'Balão do áudio cresce com a duração, até um limite',
+      'Balões do chat mais arredondados, no estilo do WhatsApp novo',
+      'Textos ilegíveis do tema escuro corrigidos (contatos, chat e menu lateral)',
+      'Ícone da extensão',
+    ],
+  },
+  {
     version: '0.2.0',
     date: '2026-11-28',
     title: 'Tela de login renovada',

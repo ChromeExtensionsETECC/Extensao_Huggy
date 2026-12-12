@@ -1211,7 +1211,7 @@ html[data-hg-theme="dark"] .contacts-list-table-footer-counter { color: var(--hg
 html[data-hg-theme="dark"] [class*="MS4xLjA-WkYslp"],
 html[data-hg-theme="dark"] [class*="MS4xLjA-CGesJD"],
 html[data-hg-theme="dark"] [class*="MS4xLjA-QDc5d3"] { color: var(--hg-ink) !important; }
-html[data-hg-theme="dark"] [class*="MS4xLjA-97E2LF"] { color: var(--hg-muted) !important; }
+html[data-hg-theme="dark"] [class~="-Y3hDG"] [class*="MS4xLjA-97E2LF"] { color: var(--hg-muted) !important; }
 /* balões claros: o texto claro herdado do tema escuro some sobre o fundo claro */
 html[data-hg-theme="dark"] #chatPanel [class~="Jrexs9"][class~="_04MiXo"] [class*="MS4xLjA-nBSDRS"],
 html[data-hg-theme="dark"] #chatPanel [class~="Jrexs9"][class~="_04MiXo"] [class*="MS4xLjA-wptU5P"] { color: #4b4570 !important; }
@@ -1223,3 +1223,29 @@ html[data-hg-theme="dark"] #chatPanel [class~="Jrexs9"][class~="ckjiGL"] a { col
 html[data-hg-theme="dark"] #chatPanel [class~="Jrexs9"]:not([class~="H3n-pW"]):not([class~="Gw1NhV"]) [class*="MS4xLjA-CvW-cV"],
 html[data-hg-theme="dark"] #chatPanel [class~="Jrexs9"]:not([class~="H3n-pW"]):not([class~="Gw1NhV"]) [class*="MS4xLjA-CvW-cV"] strong,
 html[data-hg-theme="dark"] #chatPanel [class~="Jrexs9"]:not([class~="H3n-pW"]):not([class~="Gw1NhV"]) strong { color: #2d2748 !important; }
+
+/* ===== Menu lateral direito do chat (Detalhes, Contato, Histórico, Iniciar conversa, Equipe) =====
+   Classes de build da Huggy (podem mudar num deploy deles): zD2Z5w = tooltip dos ícones (fundo lilás claro fixo),
+   sCLKKz = campo "ID-..." no topo de Detalhes da conversa. */
+html[data-hg-theme="dark"] [class~="zD2Z5w"],
+html[data-hg-theme="dark"] [class~="zD2Z5w"] [class*="MS4xLjA-97E2LF"] { color: #2d2748 !important; }
+html[data-hg-theme="dark"] [class~="sCLKKz"] [class*="MS4xLjA-wptU5P"] { color: var(--hg-muted) !important; }
+
+/* ===== Forma de onda nos áudios (audio-wave.js) =====
+   .hg-wave = onda desenhada em canvas; .hg-wave-range = slider original da Huggy, invisível por cima dela
+   (continua servindo para clicar/arrastar). Vermelho = trecho estourado; barra baixa e apagada = silêncio. */
+.hg-wave {
+  --hg-wave-bar: #c9c1f2; --hg-wave-on: #5b36cc; --hg-wave-clip: #f3a0ab; --hg-wave-clip-on: #d62839; --hg-wave-silent: #ddd8f2;
+  position: relative; flex: none; height: 32px; align-self: center; cursor: pointer;
+}
+.hg-wave canvas { display: block; }
+input.hg-wave-range { opacity: 0 !important; height: 32px !important; flex: none !important; cursor: pointer; position: relative; z-index: 2; }
+/* balão recebido (escuro) */
+html[data-hg-theme="dark"] #chatPanel [class~="Gw1NhV"] .hg-wave {
+  --hg-wave-bar: rgba(169, 146, 255, .38); --hg-wave-on: #b7a5ff; --hg-wave-clip: rgba(255, 90, 110, .55); --hg-wave-clip-on: #ff5a6e; --hg-wave-silent: rgba(169, 146, 255, .2);
+}
+/* balão do operador (violeta) */
+#chatPanel [class~="H3n-pW"] .hg-wave {
+  --hg-wave-bar: rgba(255, 255, 255, .42); --hg-wave-on: #fff; --hg-wave-clip: rgba(255, 138, 152, .8); --hg-wave-clip-on: #ff8a98; --hg-wave-silent: rgba(255, 255, 255, .2);
+}
+.hg-wave-fit { width: fit-content !important; }
