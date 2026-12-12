@@ -3,6 +3,14 @@
 // (loaded antes do login.js, no mesmo content script)
 window.HG_CHANGELOG = [
   {
+    version: '1.1.1',
+    date: '2026-12-12',
+    title: 'Correção no campo de mensagem',
+    items: [
+      'Campo de mensagem do chat: o texto digitado agora aparece legível no tema escuro',
+    ],
+  },
+  {
     version: '1.1.0',
     date: '2026-12-12',
     title: 'Atualização pela própria extensão',

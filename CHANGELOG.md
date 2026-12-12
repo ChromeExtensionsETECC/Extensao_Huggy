@@ -5,6 +5,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 O mesmo histórico aparece dentro da extensão, no card "Novidades" da tela de login (`extension/changelog.js`).
 
+## [1.1.1] — 2026-12-12
+
+### Corrigido
+- **Campo de mensagem do chat** no tema escuro: o texto digitado (e a mensagem, anotação ou resposta em edição) ficava com a mesma cor do fundo e não dava para ler.
+
 ## [1.1.0] — 2026-12-12
 
 ### Adicionado
@@ -71,7 +76,8 @@ Primeira versão.
 - Contatos em cards ou tabela e botão "Ocultar sem nome".
 - Chat: busca, balões, campo de mensagem e modais redesenhados.
 
-[1.1.0]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/fdaace8...HEAD
+[1.1.1]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/bba2100...HEAD
+[1.1.0]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/fdaace8...bba2100
 [1.0.1]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/ca7d1d3...fdaace8
 [1.0.0]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/4fb96fb...c1ee8d7
 [0.3.0]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/commit/4fb96fb

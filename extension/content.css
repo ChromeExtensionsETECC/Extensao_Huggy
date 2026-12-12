@@ -1317,3 +1317,10 @@ html[data-hg-theme="dark"] .apexcharts-heatmap-rect[val="0"] { fill: var(--hg-su
 [class~="i8TELF"] div[class~="wQZKdK"] [class*="MS4xLjA-CvW-cV"] { color: var(--hg-ink) !important; }
 /* pré-visualização (balão branco do WhatsApp): texto escuro, não o cinza-claro do tema */
 html[data-hg-theme="dark"] [class~="i8TELF"] div[class~="MD5T45"] span { color: #2d2748 !important; }
+
+/* ===== Campo de mensagem do chat (v1.1.1) =====
+   O editor (TipTap/ProseMirror) herdava o texto escuro da Huggy sobre o fundo escuro do tema:
+   o que o atendente digitava ficava ilegível. */
+html[data-hg-theme="dark"] .ProseMirror { color: var(--hg-ink) !important; caret-color: var(--hg-ink); }
+html[data-hg-theme="dark"] .ProseMirror :is(p, li, span, strong, em, u, s) { color: inherit; }
+html[data-hg-theme="dark"] .ProseMirror :is(p.is-editor-empty:first-child, p.is-empty)::before { color: var(--hg-muted-2) !important; }
