@@ -26,7 +26,11 @@ async function verificar() {
 }
 
 $('check').onclick = verificar;
-$('update').onclick = function () { chrome.tabs.create({ url: chrome.runtime.getURL('update.html') }); window.close(); };
+$('update').onclick = function () {
+  chrome.tabs.create({ url: chrome.runtime.getURL('update.html') }).then(function () { window.close(); }, function (e) {
+    $('status').className = 'card err'; $('status').textContent = 'Não consegui abrir a página de atualização: ' + e.message;
+  });
+};
 
 chrome.storage.local.get('hgUpdate').then(function (s) {
   var u = s.hgUpdate;

@@ -5,6 +5,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 O mesmo histórico aparece dentro da extensão, no card "Novidades" da tela de login (`extension/changelog.js`).
 
+## [1.1.2] — 2026-12-12
+
+### Corrigido
+- **Atualizar agora**: o botão podia "piscar" sem fazer nada. Agora o pedido da pasta é feito direto no clique, qualquer erro aparece escrito na tela e há um link para baixar o `.zip` se a atualização automática falhar.
+- Popup: se a página de atualização não abrir, mostra o motivo.
+
 ## [1.1.1] — 2026-12-12
 
 ### Corrigido
@@ -76,7 +82,8 @@ Primeira versão.
 - Contatos em cards ou tabela e botão "Ocultar sem nome".
 - Chat: busca, balões, campo de mensagem e modais redesenhados.
 
-[1.1.1]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/bba2100...HEAD
+[1.1.2]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/153ba8e...HEAD
+[1.1.1]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/bba2100...153ba8e
 [1.1.0]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/fdaace8...bba2100
 [1.0.1]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/ca7d1d3...fdaace8
 [1.0.0]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/4fb96fb...c1ee8d7

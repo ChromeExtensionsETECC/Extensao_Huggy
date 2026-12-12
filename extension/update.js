@@ -30,18 +30,22 @@ async function pastaValida(dir) {
   } catch (e) { return false; }
 }
 
-// Precisa ser chamada direto do clique (o Chrome só abre o seletor com gesto do usuário).
+var salva = null; // pasta lembrada, carregada ao abrir a página
+
+// Precisa ser chamada direto do clique (o Chrome só abre o seletor/confirmação com gesto do usuário):
+// por isso não há nenhum "await" antes do primeiro pedido ao Chrome.
 async function obterPasta(forcarEscolha) {
-  var dir = forcarEscolha ? null : await kv('get', 'dir');
+  var dir = forcarEscolha ? null : salva;
   if (dir) {
-    var p = await dir.queryPermission({ mode: 'readwrite' });
-    if (p !== 'granted') p = await dir.requestPermission({ mode: 'readwrite' });
+    var p = await dir.requestPermission({ mode: 'readwrite' }); // retorna 'granted' na hora se já houver permissão
     if (p === 'granted' && await pastaValida(dir)) return dir;
     dir = null;
   }
+  if (typeof window.showDirectoryPicker !== 'function') throw new Error('Este navegador não permite escolher a pasta. Use o download manual abaixo.');
   dir = await window.showDirectoryPicker({ id: 'huggy-modern-ui', mode: 'readwrite' });
   if (!(await pastaValida(dir))) throw new Error('Essa não parece ser a pasta da extensão (não achei o manifest.json da Huggy Modern UI). Escolha a pasta que você carregou em chrome://extensions.');
-  await kv('put', 'dir', dir);
+  salva = dir;
+  try { await kv('put', 'dir', dir); } catch (e) { /* só não lembra a pasta na próxima vez */ }
   return dir;
 }
 
@@ -80,18 +84,23 @@ async function atualizar(forcarEscolha) {
   }
 }
 
-$('go').onclick = function () { atualizar(false); };
-$('troca').onclick = function () { atualizar(true); };
+$('go').onclick = function () { msg('Abrindo…'); atualizar(false); };
+$('troca').onclick = function () { msg('Abrindo…'); atualizar(true); };
+// qualquer erro inesperado aparece na tela (antes o botão só "piscava")
+window.addEventListener('error', function (ev) { msg('Erro: ' + ev.message, 'err'); });
+window.addEventListener('unhandledrejection', function (ev) { msg('Erro: ' + (ev.reason && ev.reason.message || ev.reason), 'err'); });
 
 (async function () {
+  try { salva = await kv('get', 'dir'); } catch (e) { salva = null; }
+  $('go').disabled = false;
   try {
     var info = await hgCheck();
     if (info.available) {
       $('resumo').innerHTML = 'Versão instalada: <b>' + current + '</b> → nova versão: <b>' + info.latest + '</b>';
-      $('go').disabled = false;
     } else {
       $('resumo').innerHTML = 'Você já está na versão mais recente (<b>' + current + '</b>).';
+      $('go').disabled = true;
     }
   } catch (e) { $('resumo').textContent = 'Não consegui consultar o GitHub.'; msg(e.message, 'err'); }
-  if (await kv('get', 'dir')) $('troca').hidden = false;
+  if (salva) $('troca').hidden = false;
 })();

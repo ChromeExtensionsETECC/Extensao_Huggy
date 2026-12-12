@@ -3,6 +3,15 @@
 // (loaded antes do login.js, no mesmo content script)
 window.HG_CHANGELOG = [
   {
+    version: '1.1.2',
+    date: '2026-12-12',
+    title: 'Atualização pela extensão mais robusta',
+    items: [
+      'Botão "Atualizar agora" mostra na tela qualquer erro (antes só piscava)',
+      'Escolha da pasta da extensão mais confiável; link para baixar o .zip se algo falhar',
+    ],
+  },
+  {
     version: '1.1.1',
     date: '2026-12-12',
     title: 'Correção no campo de mensagem',
