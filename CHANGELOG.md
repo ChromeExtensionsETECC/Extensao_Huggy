@@ -5,6 +5,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 O mesmo histórico aparece dentro da extensão, no card "Novidades" da tela de login (`extension/changelog.js`).
 
+## [1.0.1] — 2026-12-12
+
+### Corrigido
+- **Modal "Enviar modelo de mensagem"** no tema escuro: o campo de busca e os campos das variáveis (`{{1}}`, `{{2}}`) mostravam uma caixa sobre a outra, misturando claro e escuro.
+- Hover e item selecionado da lista de modelos (antes ficavam brancos) e cor do título, do nome do modelo e dos rótulos.
+- Texto da pré-visualização da mensagem, que aparecia cinza-claro sobre o balão branco.
+
 ## [1.0.0] — 2026-12-12
 
 Primeira versão estável.
@@ -53,5 +60,6 @@ Primeira versão.
 - Contatos em cards ou tabela e botão "Ocultar sem nome".
 - Chat: busca, balões, campo de mensagem e modais redesenhados.
 
+[1.0.1]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/ca7d1d3...HEAD
 [1.0.0]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/compare/4fb96fb...c1ee8d7
 [0.3.0]: https://github.com/ChromeExtensionsETECC/Extensao_Huggy/commit/4fb96fb

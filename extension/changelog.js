@@ -3,6 +3,16 @@
 // (loaded antes do login.js, no mesmo content script)
 window.HG_CHANGELOG = [
   {
+    version: '1.0.1',
+    date: '2026-12-12',
+    title: 'Correções no modal de mensagem',
+    items: [
+      'Enviar modelo de mensagem: busca e campos {{1}}, {{2}} sem caixa sobreposta',
+      'Lista de modelos com hover e item selecionado no tema escuro',
+      'Textos do modal e da pré-visualização legíveis',
+    ],
+  },
+  {
     version: '1.0.0',
     date: '2026-12-12',
     title: 'Primeira versão estável',

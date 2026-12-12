@@ -1291,3 +1291,29 @@ html[data-hg-theme="dark"] table[class~="MS4wLjE5DqDWSX"]:not(.hg-people) :is(td
 /* mapa de calor (Frequência): células vazias brancas ofuscavam no escuro */
 html[data-hg-theme="dark"] .apexcharts-heatmap-rect { stroke: var(--hg-bg) !important; }
 html[data-hg-theme="dark"] .apexcharts-heatmap-rect[val="0"] { fill: var(--hg-surface-soft) !important; }
+
+/* ===== Modal "Enviar modelo de mensagem" (v1.0.1) =====
+   Campos do tipo span > div > input (busca e variáveis {{1}}, {{2}}): a moldura é do span e o input
+   fica transparente. Antes, o estilo genérico dos campos do modal desenhava uma caixa dentro da outra. */
+[class~="i8TELF"] span:has(> div > input) {
+  background: var(--hg-surface-alpha) !important;
+  border: 1px solid var(--hg-line-strong) !important;
+  border-radius: 12px !important;
+  color: var(--hg-ink) !important;
+  transition: border-color .15s, box-shadow .15s;
+}
+[class~="i8TELF"] span:has(> div > input):hover { border-color: var(--hg-violet) !important; }
+[class~="i8TELF"] span:has(> div > input):focus-within { border-color: var(--hg-violet) !important; box-shadow: 0 0 0 3px var(--hg-pill); }
+[class~="i8TELF"] span:has(> div > input) input:not([type="checkbox"]):not([type="radio"]) {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; color: var(--hg-ink) !important;
+}
+[class~="i8TELF"] span:has(> div > input) :is(i, svg) { color: var(--hg-violet-ink) !important; }
+/* lista de modelos: título, nome, hover e item selecionado (wQZKdK = linha, _8tCkGF = selecionada; classes de build) */
+[class~="i8TELF"] :is([class*="MS4xLjA-4BmKyz"], [class*="MS4xLjA-1a9s2T"]) { color: var(--hg-ink) !important; }
+[class~="i8TELF"] div[class~="wQZKdK"] { background: transparent !important; border-radius: 10px; }
+[class~="i8TELF"] div[class~="wQZKdK"]:not([class~="_8tCkGF"]):hover { background: var(--hg-surface-soft) !important; }
+[class~="i8TELF"] div[class~="wQZKdK"][class~="_8tCkGF"] { background: var(--hg-pill) !important; box-shadow: inset 3px 0 0 var(--hg-violet); }
+[class~="i8TELF"] div[class~="wQZKdK"] [class*="MS4xLjA-CvW-cV"] { color: var(--hg-ink) !important; }
+/* pré-visualização (balão branco do WhatsApp): texto escuro, não o cinza-claro do tema */
+html[data-hg-theme="dark"] [class~="i8TELF"] div[class~="MD5T45"] span { color: #2d2748 !important; }
