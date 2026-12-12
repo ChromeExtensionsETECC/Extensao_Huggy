@@ -1249,3 +1249,45 @@ html[data-hg-theme="dark"] #chatPanel [class~="Gw1NhV"] .hg-wave {
   --hg-wave-bar: rgba(255, 255, 255, .42); --hg-wave-on: #fff; --hg-wave-clip: rgba(255, 138, 152, .8); --hg-wave-clip-on: #ff8a98; --hg-wave-silent: rgba(255, 255, 255, .2);
 }
 .hg-wave-fit { width: fit-content !important; }
+
+/* ===== Analítico (Relatórios) =====
+   Classes de build da Huggy (podem mudar num deploy deles): _menu_l3e65 = menu lateral (card branco fixo),
+   _link_l3e65 = item do menu, _content_1erkk = fundo cinza claro da página, _customPreview_1p9i3 = valor dos seletores,
+   _button_1uiqh + _disabled_1uiqh = botão desabilitado. */
+/* menu lateral acompanha a rolagem e ganha o mesmo acabamento dos cards */
+aside[class*="_menu_l3e65"] {
+  position: sticky; top: 16px;
+  border-radius: 18px !important;
+  box-shadow: 0 1px 0 var(--hg-hl) inset, 0 18px 36px -22px var(--hg-shadow) !important;
+}
+aside[class*="_menu_l3e65"] a[class*="_link_l3e65"] { transition: background .15s, color .15s; }
+html[data-hg-theme="dark"] aside[class*="_menu_l3e65"] {
+  background: var(--hg-surface-alpha-2) !important;
+  border: 1px solid var(--hg-line);
+  color: var(--hg-ink) !important;
+}
+html[data-hg-theme="dark"] aside[class*="_menu_l3e65"] :is(div, span, p, h1, h2, h3, h4, h5, li) { color: var(--hg-ink) !important; }
+html[data-hg-theme="dark"] aside[class*="_menu_l3e65"] a[class*="_link_l3e65"] { color: var(--hg-muted) !important; }
+html[data-hg-theme="dark"] aside[class*="_menu_l3e65"] a[class*="_link_l3e65"]:hover { background: var(--hg-pill) !important; color: var(--hg-ink) !important; }
+html[data-hg-theme="dark"] aside[class*="_menu_l3e65"] a.router-link-active {
+  background: var(--hg-chip-on) !important; color: var(--hg-chip-on-ink) !important;
+}
+html[data-hg-theme="dark"] aside[class*="_menu_l3e65"] [class*="_subcategories_l3e65"] { border-color: var(--hg-line-strong) !important; }
+html[data-hg-theme="dark"] aside[class*="_menu_l3e65"] button {
+  background: var(--hg-surface-soft) !important; border-color: var(--hg-line-strong) !important; color: var(--hg-ink) !important;
+}
+/* faixa cinza clara atrás dos filtros e valores dos seletores */
+html[data-hg-theme="dark"] [class*="_content_1erkk"] { background-color: transparent !important; }
+html[data-hg-theme="dark"] [class*="_customPreview_1p9i3"],
+html[data-hg-theme="dark"] [class*="_customPreview_1p9i3"] * { color: var(--hg-ink) !important; }
+html[data-hg-theme="dark"] [class*="_button_1uiqh"][class*="_disabled_1uiqh"] {
+  background: var(--hg-disabled-bg) !important; color: var(--hg-disabled-fg) !important;
+}
+/* tabelas (Desempenho, Tempos da equipe): coluna do agente (2ª, fixa) com fundo branco nas linhas alternadas.
+   Classe de build da Huggy (pode mudar num deploy deles): DqDWSX = tabela do relatório */
+html[data-hg-theme="dark"] table[class~="MS4wLjE5DqDWSX"]:not(.hg-people) :is(td, th):nth-child(2) {
+  background-color: var(--hg-surface) !important; color: var(--hg-ink) !important;
+}
+/* mapa de calor (Frequência): células vazias brancas ofuscavam no escuro */
+html[data-hg-theme="dark"] .apexcharts-heatmap-rect { stroke: var(--hg-bg) !important; }
+html[data-hg-theme="dark"] .apexcharts-heatmap-rect[val="0"] { fill: var(--hg-surface-soft) !important; }

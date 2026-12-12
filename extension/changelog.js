@@ -3,6 +3,16 @@
 // (loaded antes do login.js, no mesmo content script)
 window.HG_CHANGELOG = [
   {
+    version: '1.0.0',
+    date: '2026-12-12',
+    title: 'Primeira versão estável',
+    items: [
+      'Analítico renovado no tema escuro: menu lateral, tabelas, filtros e mapa de calor',
+      'Menu do Analítico fixo na tela ao rolar a página',
+      'Descrição e ícone novos; instalação mais simples (instalador para Windows)',
+    ],
+  },
+  {
     version: '0.3.0',
     date: '2026-12-12',
     title: 'Áudios com forma de onda e ajustes no tema escuro',
