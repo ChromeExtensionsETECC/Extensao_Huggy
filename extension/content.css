@@ -1051,7 +1051,7 @@ div:has(> #chatPanel) {
 #chatPanel [class~="Jrexs9"] { border: 0 !important; transition: box-shadow .2s; }
 #chatPanel [class~="Jrexs9"][class~="H3n-pW"] {
   background: linear-gradient(135deg, var(--hg-out-a) 0%, var(--hg-out-b) 100%) !important;
-  border-radius: 18px 18px 6px 18px !important;
+  border-radius: 22px 22px 6px 22px !important;   /* estilo WhatsApp novo: bem arredondado, só o canto da "cauda" fica quase reto */
   box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset, 0 10px 20px -12px var(--hg-out-glow) !important;
 }
 /* texto do operador sempre branco puro (a Huggy usa tons com transparência em alguns trechos) */
@@ -1060,8 +1060,15 @@ div:has(> #chatPanel) {
 #chatPanel [class~="Jrexs9"][class~="Gw1NhV"] {
   background: var(--hg-bubble-in) !important;
   border: 1px solid var(--hg-line) !important;
-  border-radius: 18px 18px 18px 6px !important;
+  border-radius: 22px 22px 22px 6px !important;
   box-shadow: 0 1px 0 var(--hg-hl) inset, 0 8px 18px -12px var(--hg-shadow) !important;
+}
+
+/* balões claros (agente, robô, anotação): mesmo formato dos demais; overflow recorta o cabeçalho/fundo interno no arredondado */
+#chatPanel [class~="Jrexs9"]:not([class~="H3n-pW"]):not([class~="Gw1NhV"]) {
+  border-radius: 22px 22px 6px 22px !important;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 8px 18px -12px var(--hg-shadow) !important;
 }
 
 /* ===== Citação dentro do balão (mensagem enviada/recebida como resposta) =====
@@ -1185,3 +1192,34 @@ html[data-hg-theme="dark"] [class~="kl9D-t"][class~="ipk2ns"] span { color: var(
    Mesmo problema do histórico: hover em lilás quase branco fixo. */
 [class~="sfRali"] { transition: background .15s; }
 [class~="sfRali"]:hover { background-color: var(--hg-pill) !important; }
+
+/* ===== Contatos (tema escuro): textos com cor escura fixa da Huggy ficavam ilegíveis =====
+   Título "Contatos", chip "Telefone/Celular" e campo de busca, rótulo "Ocultar sem nome"
+   e contador do rodapé ("1-20 de N contatos"). Classes de build da Huggy (podem mudar num deploy). */
+html[data-hg-theme="dark"] [class~="contacts_oLCH0f"] { color: var(--hg-ink) !important; }
+html[data-hg-theme="dark"] [class~="MS4wLjk-xWoVAD"] { color: var(--hg-muted) !important; }
+html[data-hg-theme="dark"] [class~="MS4wLjk-dlwGei"] { color: var(--hg-ink) !important; }
+html[data-hg-theme="dark"] [class~="MS4wLjk-dlwGei"]::placeholder { color: var(--hg-muted-2) !important; opacity: 1; }
+html[data-hg-theme="dark"] .hg-switch span:not(.hg-track):not(.hg-thumb) { color: var(--hg-ink) !important; }
+html[data-hg-theme="dark"] .contacts-list-table-footer-counter { color: var(--hg-muted) !important; }
+
+/* ===== Atendimentos / chat (tema escuro): textos com cor fixa da Huggy ilegíveis =====
+   Classes de build da Huggy (podem mudar num deploy deles): WkYslp = nome do contato no topo do chat,
+   CGesJD = separador de data ("Hoje"), QDc5d3 / 97E2LF = aviso "Atendimento Não Iniciado" e seu subtexto,
+   _04MiXo = balão claro (áudio enviado), ckjiGL = balão de anotação (creme), nBSDRS = botão de velocidade (1x),
+   wptU5P = duração do áudio. */
+html[data-hg-theme="dark"] [class*="MS4xLjA-WkYslp"],
+html[data-hg-theme="dark"] [class*="MS4xLjA-CGesJD"],
+html[data-hg-theme="dark"] [class*="MS4xLjA-QDc5d3"] { color: var(--hg-ink) !important; }
+html[data-hg-theme="dark"] [class*="MS4xLjA-97E2LF"] { color: var(--hg-muted) !important; }
+/* balões claros: o texto claro herdado do tema escuro some sobre o fundo claro */
+html[data-hg-theme="dark"] #chatPanel [class~="Jrexs9"][class~="_04MiXo"] [class*="MS4xLjA-nBSDRS"],
+html[data-hg-theme="dark"] #chatPanel [class~="Jrexs9"][class~="_04MiXo"] [class*="MS4xLjA-wptU5P"] { color: #4b4570 !important; }
+html[data-hg-theme="dark"] #chatPanel [class~="Jrexs9"][class~="ckjiGL"] a { color: #4b4570 !important; }
+
+/* Texto das mensagens nos balões claros (agente _04MiXo, robô IpWo2v, anotação ckjiGL).
+   Só os balões enviado (H3n-pW) e recebido (Gw1NhV) ganham fundo escuro; nos demais o fundo é lilás/creme
+   claro fixo da Huggy e o texto claro herdado do tema escuro some. */
+html[data-hg-theme="dark"] #chatPanel [class~="Jrexs9"]:not([class~="H3n-pW"]):not([class~="Gw1NhV"]) [class*="MS4xLjA-CvW-cV"],
+html[data-hg-theme="dark"] #chatPanel [class~="Jrexs9"]:not([class~="H3n-pW"]):not([class~="Gw1NhV"]) [class*="MS4xLjA-CvW-cV"] strong,
+html[data-hg-theme="dark"] #chatPanel [class~="Jrexs9"]:not([class~="H3n-pW"]):not([class~="Gw1NhV"]) strong { color: #2d2748 !important; }
