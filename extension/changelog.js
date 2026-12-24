@@ -3,6 +3,20 @@
 // (loaded antes do login.js, no mesmo content script)
 window.HG_CHANGELOG = [
   {
+    version: '1.2.0',
+    date: '2026-12-24',
+    title: 'Visual refinado e animações',
+    items: [
+      'Menus suspensos abrem com um desenrolar suave',
+      'Animações suaves nas mensagens novas, janelas, contatos e troca de tema',
+      'Botão "Ações" das mensagens enviadas e as opções do menu voltaram a aparecer',
+      'Fundo mais leve atrás das mensagens e textos de apoio mais legíveis',
+      'O tema escolhido no login agora vale também no painel',
+      'Extensão mais leve em Contatos e em conversas com muitos áudios',
+      'Atualização com barra de progresso e link do .zip corrigido',
+    ],
+  },
+  {
     version: '1.1.2',
     date: '2026-12-12',
     title: 'Atualização pela extensão mais robusta',

@@ -2,7 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
 <title>Atualizar Huggy Modern UI</title>
+<link rel="stylesheet" href="ui.css">
 <link rel="stylesheet" href="update.css">
 </head>
 <body>
@@ -21,12 +23,12 @@
     <button id="go" class="primary" disabled>Atualizar agora</button>
     <button id="troca" hidden>Escolher outra pasta</button>
   </div>
-  <p id="msg" class="msg"></p>
+  <div id="barra" class="barra" role="progressbar" aria-label="Progresso da atualização" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
+  <p id="msg" class="msg" role="status"></p>
   <p class="nota">Não funcionou? <a id="zip" href="#">Baixar o .zip</a> e extrair por cima da pasta da extensão, depois recarregar em <code>chrome://extensions</code>.</p>
   <p class="nota">Os arquivos vêm de <code>github.com/ChromeExtensionsETECC/Extensao_Huggy</code>. Depois de atualizar, atualize a página da Huggy (F5).</p>
 </main>
 <script src="update-core.js"></script>
-<script>document.getElementById("zip").href = HG_ZIP_URL;</script>
 <script src="update.js"></script>
 </body>
 </html>

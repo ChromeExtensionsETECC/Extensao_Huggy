@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Huggy Modern UI",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "homepage_url": "https://github.com/ChromeExtensionsETECC/Extensao_Huggy",
   "icons": {
     "16": "icons/icon16.png",
@@ -38,8 +38,10 @@
         "https://*.huggy.io/*"
       ],
       "css": [
+        "fonts.css",
         "content.css",
-        "login.css"
+        "login.css",
+        "motion.css"
       ],
       "js": [
         "theme.js"
@@ -54,7 +56,8 @@
       ],
       "js": [
         "contacts.js",
-        "audio-wave.js"
+        "audio-wave.js",
+        "motion.js"
       ],
       "run_at": "document_idle"
     },
@@ -67,6 +70,17 @@
         "login.js"
       ],
       "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/PlusJakartaSans.woff2"
+      ],
+      "matches": [
+        "https://*.huggy.app/*",
+        "https://*.huggy.io/*"
+      ]
     }
   ]
 }

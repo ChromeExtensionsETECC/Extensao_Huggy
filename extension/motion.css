@@ -1,0 +1,176 @@
+/* =====================================================================
+   MOVIMENTO — todas as animações da extensão ficam aqui (as do popup e da atualização, em ui.css).
+   Regras:
+   - entradas de 120 a 240 ms; nada segura o clique;
+   - em contêineres que hospedam popovers da Huggy, SOMENTE opacidade e clip-path
+     (transform/filter deslocam position:fixed);
+   - animação não vence "!important": para esses casos usar transition + @starting-style;
+   - quem pede "reduzir movimento" no sistema não vê nada disso (bloco no final).
+   ===================================================================== */
+:root {
+  --hg-ease: cubic-bezier(.2, .8, .2, 1);
+  --hg-spring: cubic-bezier(.34, 1.45, .5, 1);
+  --hg-fast: 140ms;
+  --hg-mid: 220ms;
+}
+@keyframes hg-fade { from { opacity: 0; } }
+/* desenrola de cima para baixo; a folga negativa no fim deixa a sombra aparecer inteira */
+@keyframes hg-drop { from { opacity: 0; clip-path: inset(-32px -32px 55% -32px); } to { opacity: 1; clip-path: inset(-32px); } }
+@keyframes hg-drop-up { from { opacity: 0; clip-path: inset(55% -32px -32px -32px); } to { opacity: 1; clip-path: inset(-32px); } }
+@keyframes hg-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes hg-glass-in { from { opacity: 0; transform: scale(.965) translateY(8px); } }
+@keyframes hg-reveal { from { clip-path: circle(0 at var(--hg-reveal-x, 50%) var(--hg-reveal-y, 50%)); } to { clip-path: circle(150vmax at var(--hg-reveal-x, 50%) var(--hg-reveal-y, 50%)); } }
+@keyframes hg-drift { from { transform: translate3d(-3%, -2%, 0) scale(1); } to { transform: translate3d(4%, 3%, 0) scale(1.08); } }
+
+/* ===== Foco do teclado ===== */
+:where(a, button, summary, [role="button"], [role="switch"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--hg-violet-ink);
+  outline-offset: 2px;
+}
+/* sobre superfícies sempre escuras o violeta some: anel claro */
+aside[class*="_aside_"] :focus-visible,
+.hg-changelog :focus-visible { outline: 2px solid #cbbcff; outline-offset: 2px; }
+.hg-cl-head:focus-visible { outline-offset: -4px; border-radius: 20px; }
+
+/* ===== Troca de tema: o novo se abre em círculo a partir do interruptor ===== */
+.hg-theme-reveal::view-transition { pointer-events: none; }
+.hg-theme-reveal::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+.hg-theme-reveal::view-transition-new(root) { animation: hg-reveal 420ms cubic-bezier(.4, 0, .2, 1); mix-blend-mode: normal; }
+
+.hg-theme-switch .hg-ts-ico { transition: transform .35s var(--hg-spring), opacity .2s, color .2s; }
+.hg-theme-switch .hg-ts-thumb { transition: transform .3s var(--hg-spring), width .15s var(--hg-ease); }
+.hg-theme-switch[aria-checked="true"] .hg-ts-sun { transform: rotate(-90deg) scale(.7); }
+.hg-theme-switch[aria-checked="false"] .hg-ts-moon { transform: rotate(50deg) scale(.7); }
+.hg-theme-switch:hover[aria-checked="false"] .hg-ts-sun { transform: rotate(45deg); }
+.hg-theme-switch:hover[aria-checked="true"] .hg-ts-moon { transform: rotate(-14deg); }
+
+/* ===== Página inicial ===== */
+[class*="_welcome_"] { animation: hg-fade var(--hg-mid) var(--hg-ease) backwards; }
+[class*="_mainContent_nm1mv"] { animation: hg-fade var(--hg-mid) var(--hg-ease) 40ms backwards; }
+[class*="_box_nm1mv"] { animation: hg-fade var(--hg-mid) var(--hg-ease) 90ms backwards; }
+/* a camada de fundo do card assenta na tela; o conteúdo fica parado */
+[class*="_mainContent_nm1mv"]::before,
+[class*="_box_nm1mv"]::before { transition: transform .3s var(--hg-ease), box-shadow .3s var(--hg-ease); }
+[class*="_box_nm1mv"]:hover::before { transform: perspective(1400px) rotateX(0deg) translateY(-3px); }
+[class*="_box_nm1mv"]:hover img { transform: scale(1.04); }
+[class*="_dataBox"]:hover { border-color: var(--hg-line-strong) !important; box-shadow: 0 1px 0 var(--hg-hl) inset, 0 14px 24px -10px var(--hg-shadow) !important; }
+
+/* ===== Janelas laterais e painéis: somente opacidade ===== */
+[class*="_window_t74fz"],
+[class*="_floatContent_1ls7e"],
+[class~="sl-er8"],
+[class~="O7JqSg"] { animation: hg-fade var(--hg-fast) ease-out; }
+
+/* ===== Menus suspensos: desenrolam ao abrir; fechar continua imediato =====
+   6JL-a7 (classe de build) = menu padrão da Huggy (Ações, Iniciada, ordenar, "+"...). Ela mantém o menu montado e alterna
+   display, por isso a animação roda a cada abertura. Os demais: opções da busca, lista dos selects e calendário. */
+[class*="-6JL-a7"],
+div:has(> div > [class~="GTc5Sr"]),
+[class*="-X831F"],
+.mx-datepicker-popup { animation: hg-drop 180ms var(--hg-ease); }
+/* o "+" do campo de mensagem abre para cima: desenrola a partir do botão */
+#chatPanel [class~="klK1MS"] [class*="-6JL-a7"] { animation-name: hg-drop-up; }
+
+/* ===== Modais: a película escurece, o vidro cresce e o conteúdo surge.
+   O vidro é a camada ::before; o diálogo em si não se move (popovers de position:fixed moram nele). ===== */
+[class~="UjPLJY"] { transition: background-color var(--hg-mid) ease-out; }
+@starting-style { [class~="UjPLJY"] { background-color: transparent !important; } }
+[class~="UjPLJY"] > [class~="i8TELF"]::before { animation: hg-glass-in var(--hg-mid) var(--hg-ease); }
+[class~="UjPLJY"] > [class~="i8TELF"] > * { animation: hg-fade var(--hg-fast) ease-out 60ms backwards; }
+
+/* ===== Contatos ===== */
+/* pílula deslizante do seletor tabela/cards */
+.hg-seg { position: relative; isolation: isolate; }
+.hg-seg::before {
+  content: ''; position: absolute; z-index: -1; top: 3px; left: 3px; width: 34px; height: 30px;
+  border-radius: 9px; background: linear-gradient(135deg, var(--hg-primary), var(--hg-violet));
+  box-shadow: 0 6px 12px -5px rgba(109, 74, 255, .6);
+  transition: transform .3s var(--hg-ease);
+}
+.hg-seg[data-active="cards"]::before { transform: translateX(36px); }
+.hg-switch { transition: border-color .15s, background .15s; }
+.hg-switch:hover { border-color: var(--hg-line-strong); background: var(--hg-surface-soft); }
+.hg-thumb { transition: transform .28s var(--hg-spring); }
+.hg-switch:active .hg-track .hg-thumb { width: 17px; }
+.hg-switch.is-on:active .hg-track .hg-thumb { transform: translateX(11px); }
+
+table.hg-people.hg-enter[data-hg-view="cards"] tbody tr { animation: hg-rise 240ms var(--hg-ease) calc(var(--hg-i, 0) * 18ms) backwards; }
+table.hg-people.hg-enter[data-hg-view="table"] tbody tr { animation: hg-fade 200ms ease-out calc(var(--hg-i, 0) * 14ms) backwards; }
+/* elevação com "top" e não com transform: não muda a referência de posição de menus abertos no card */
+table.hg-people[data-hg-view="cards"] tbody tr { top: 0; transition: top .2s var(--hg-ease), border-color .2s, box-shadow .2s; }
+table.hg-people[data-hg-view="cards"] tbody tr:hover {
+  top: -3px; border-color: var(--hg-line-strong);
+  box-shadow: 0 1px 0 var(--hg-hl) inset, 0 4px 8px var(--hg-shadow-ink), 0 22px 36px -14px var(--hg-shadow);
+}
+/* cobre os 3px que o card subiu, para o hover não piscar na borda de baixo */
+table.hg-people[data-hg-view="cards"] tbody tr:hover::after { content: ''; position: absolute; inset: auto 0 -4px; height: 4px; }
+.hg-empty { animation: hg-fade var(--hg-mid) ease-out; }
+.hg-empty button { transition: filter .15s, transform .15s var(--hg-ease); }
+.hg-empty button:hover { filter: brightness(1.08); }
+.hg-empty button:active { transform: scale(.97); }
+
+/* ===== Login ===== */
+[class^="LoginCard_card"] { animation: hg-rise 240ms var(--hg-ease) 40ms backwards; }
+.hg-login-tools { animation: hg-fade 240ms ease-out 120ms backwards; }
+.hg-changelog { animation: hg-rise 240ms var(--hg-ease) 120ms backwards; }
+/* luzes do painel escuro se movem bem devagar */
+aside[class*="LoginFrameContent_aside_"] { isolation: isolate; }
+aside[class*="LoginFrameContent_aside_"]::before {
+  content: ''; position: absolute; inset: -12%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(46% 38% at 24% 18%, rgba(214, 36, 159, .34), transparent 70%),
+    radial-gradient(44% 40% at 82% 84%, rgba(109, 74, 255, .44), transparent 70%);
+  animation: hg-drift 16s ease-in-out infinite alternate;
+}
+/* recolher/expandir as novidades com altura animada */
+.hg-cl-wrap { display: grid; grid-template-rows: 1fr; min-height: 0; overflow: hidden; transition: grid-template-rows .28s var(--hg-ease), visibility .28s; }
+.hg-cl-wrap > .hg-cl-body { min-height: 0; transition: opacity .2s, padding .28s var(--hg-ease); }
+.hg-changelog.is-folded .hg-cl-wrap { grid-template-rows: 0fr; visibility: hidden; }
+.hg-changelog.is-folded .hg-cl-body { opacity: 0; padding-block: 0; border-top-width: 0; }
+.hg-cl-older[open] > .hg-cl-entry { animation: hg-fade var(--hg-mid) ease-out; }
+.hg-cl-ext { transition: transform .2s var(--hg-ease); }
+.hg-cl-link:hover .hg-cl-ext { transform: translate(2px, -2px); }
+
+/* ===== Quem pede menos movimento no sistema =====
+   Lista fechada (e não "*"): os indicadores de carregamento da própria Huggy continuam girando.
+   Ao criar uma animação acima, inclua o seletor aqui. */
+@media (prefers-reduced-motion: reduce) {
+  .hg-theme-reveal::view-transition-new(root),
+  .hg-theme-switch .hg-ts-ico,
+  .hg-theme-switch .hg-ts-thumb,
+  [class*="_welcome_"],
+  [class*="_mainContent_nm1mv"],
+  [class*="_box_nm1mv"],
+  [class*="_mainContent_nm1mv"]::before,
+  [class*="_box_nm1mv"]::before,
+  [class*="_window_t74fz"],
+  [class*="_floatContent_1ls7e"],
+  div:has(> div > [class~="GTc5Sr"]),
+  [class~="sl-er8"],
+  [class~="O7JqSg"],
+  [class*="-6JL-a7"],
+  [class*="-X831F"],
+  .mx-datepicker-popup,
+  [class~="UjPLJY"],
+  [class~="UjPLJY"] > [class~="i8TELF"]::before,
+  [class~="UjPLJY"] > [class~="i8TELF"] > *,
+  .hg-seg::before,
+  .hg-switch,
+  .hg-thumb,
+  table.hg-people.hg-enter[data-hg-view="cards"] tbody tr,
+  table.hg-people.hg-enter[data-hg-view="table"] tbody tr,
+  table.hg-people[data-hg-view="cards"] tbody tr,
+  .hg-empty,
+  .hg-empty button,
+  [class^="LoginCard_card"],
+  .hg-login-tools,
+  .hg-changelog,
+  aside[class*="LoginFrameContent_aside_"]::before,
+  .hg-cl-wrap,
+  .hg-cl-wrap > .hg-cl-body,
+  .hg-cl-older[open] > .hg-cl-entry,
+  .hg-cl-ext {
+    animation: none !important;
+    transition: none !important;
+  }
+}

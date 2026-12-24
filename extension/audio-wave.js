@@ -16,15 +16,20 @@
   const CLIP_MIN = 2;        // amostras estouradas no trecho para marcar a barra
 
   const instances = new Set();
-  const decoded = new Map(); // src -> Promise<AudioBuffer|null>
+  // src -> Promise<{dur, w, info}|null>. Guarda só o desenho da onda: o áudio decodificado ocupa
+  // vários MB por minuto e é descartado logo depois da análise.
+  const waves = new Map();
+  const WAVES_MAX = 300;
+  const GROW_MS = 260, GROW_STAGGER = 180;   // a onda cresce da esquerda para a direita ao carregar
+  const calm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   let ctx = null;
   let lastErr = '';          // último erro de download/decodificação (vai para data-hg-wave-err, só para diagnóstico)
   let queue = Promise.resolve();
 
   const widthFor = (sec) => Math.max(W_MIN, Math.min(W_MAX, Math.round(sec * PX_PER_SEC + W_BASE)));
 
-  function decode(src) {
-    if (!decoded.has(src)) {
+  function waveOf(src) {
+    if (!waves.has(src)) {
       // um por vez, para não travar a aba quando o chat abre com vários áudios
       const p = queue.then(async () => {
         try {
@@ -32,13 +37,16 @@
           if (!res.ok) { lastErr = 'http ' + res.status; return null; }
           const data = await res.arrayBuffer();
           ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-          return await ctx.decodeAudioData(data);
+          const buf = await ctx.decodeAudioData(data);
+          const bars = Math.max(8, Math.floor((widthFor(buf.duration) + GAP) / (BAR + GAP)));
+          return { dur: buf.duration, w: bars * (BAR + GAP) - GAP, info: analyze(buf, bars) };
         } catch (e) { lastErr = String((e && e.name) || e); return null; }
       });
       queue = p.catch(() => {});
-      decoded.set(src, p);
+      waves.set(src, p);
+      if (waves.size > WAVES_MAX) waves.delete(waves.keys().next().value);
     }
-    return decoded.get(src);
+    return waves.get(src);
   }
 
   function analyze(buf, bars) {
@@ -76,7 +84,7 @@
 
   function draw(inst) {
     const { canvas, wrap, audio, info, w } = inst;
-    if (!canvas.isConnected) { instances.delete(inst); return; }
+    if (!canvas.isConnected) { teardown(inst); return false; }
     const dpr = window.devicePixelRatio || 1;
     if (canvas.width !== w * dpr) { canvas.width = w * dpr; canvas.height = H * dpr; }
     const g = canvas.getContext('2d');
@@ -86,6 +94,9 @@
     const dur = audio.duration || inst.dur;
     const prog = dur ? Math.min(1, audio.currentTime / dur) : 0;
     const total = info.bars.length;
+    const age = inst.born ? performance.now() - inst.born : Infinity;
+    const growing = age < GROW_MS + GROW_STAGGER;
+    if (!growing) inst.born = 0;
     info.bars.forEach((b, i) => {
       const x = i * (BAR + GAP);
       const played = (i + 0.5) / total <= prog;
@@ -95,22 +106,40 @@
         h = Math.max(4, Math.min(H, Math.pow(b.peak, 0.7) * H));
         c = b.clipped ? (played ? col.clipOn : col.clip) : (played ? col.on : col.bar);
       }
+      if (growing) {
+        const t = Math.max(0, Math.min(1, (age - GROW_STAGGER * i / total) / GROW_MS));
+        h = Math.max(2, h * (1 - Math.pow(1 - t, 3)));
+      }
       g.fillStyle = c;
       const y = (H - h) / 2, r = Math.min(BAR / 2, h / 2);
       g.beginPath();
       g.roundRect ? g.roundRect(x, y, BAR, h, r) : g.rect(x, y, BAR, h);
       g.fill();
     });
+    return growing;
   }
 
   function loop(inst) {
     if (inst.raf) return;
     const step = () => {
-      draw(inst);
-      inst.raf = inst.audio.paused ? 0 : requestAnimationFrame(step);
+      const growing = draw(inst);
+      inst.raf = instances.has(inst) && (growing || !inst.audio.paused) ? requestAnimationFrame(step) : 0;
     };
     inst.raf = requestAnimationFrame(step);
   }
+
+  // desfaz tudo o que enhance() montou (o balão saiu da tela ou a Huggy reaproveitou o player para outro áudio)
+  function teardown(inst) {
+    instances.delete(inst);
+    inst.off.abort();
+    inst.wrap.remove();
+    inst.fitted.forEach((n) => n.classList.remove('hg-wave-fit'));
+    inst.range.classList.remove('hg-wave-range');
+    inst.range.style.width = inst.range.style.marginLeft = '';
+    delete inst.range.dataset.hgWave;
+  }
+
+  const srcOf = (audio) => (audio && (audio.src || audio.currentSrc)) || '';
 
   function findAudio(range) {
     let p = range.parentElement;
@@ -126,27 +155,26 @@
     if (range.dataset.hgWave) return;
     range.dataset.hgWave = 'pending';
     const audio = findAudio(range);
-    const src = audio && (audio.currentSrc || audio.src);
+    const src = srcOf(audio);
     if (!src) {
       // a Huggy monta o <audio> e define o src (blob:) depois de desenhar o player: tenta de novo quando chegar
       delete range.dataset.hgWave;
       if (audio) ['loadedmetadata', 'loadeddata', 'canplay'].forEach((e) => audio.addEventListener(e, () => schedule(), { once: true }));
       return;
     }
-    const buf = await decode(src);
+    const known = waves.has(src);   // já desenhada antes (ex.: voltou para a conversa): aparece pronta, sem animar
+    const wave = await waveOf(src);
     if (!range.isConnected) { delete range.dataset.hgWave; return; }
-    if (!buf) {
-      decoded.delete(src);
+    if (srcOf(audio) !== src) { delete range.dataset.hgWave; schedule(); return; }   // trocou de áudio durante o download
+    if (!wave) {
+      waves.delete(src);
       const tries = (range.__hgTries = (range.__hgTries || 0) + 1);
       if (tries < 3) { delete range.dataset.hgWave; setTimeout(schedule, 1500 * tries); }
       else { range.dataset.hgWave = 'skip'; range.dataset.hgWaveErr = lastErr; }
       return;
     }
 
-    const w = widthFor(buf.duration);
-    const bars = Math.max(8, Math.floor((w + GAP) / (BAR + GAP)));
-    const wBars = bars * (BAR + GAP) - GAP;
-    const info = analyze(buf, bars);
+    const { info, w: wBars } = wave;
 
     const wrap = document.createElement('div');
     wrap.className = 'hg-wave';
@@ -168,22 +196,29 @@
     // o balão da Huggy tem largura fixa (282px) no player; troca por "largura do conteúdo" em toda a
     // cadeia até a linha da mensagem, para o balão encolher/crescer junto com a onda
     const bubble = range.closest('[class~="Jrexs9"]');
+    const fitted = [];
     let p = range.parentElement;
     for (let i = 0; i < 10 && p; i++, p = p.parentElement) {
-      p.classList.add('hg-wave-fit');
+      if (!p.classList.contains('hg-wave-fit')) { p.classList.add('hg-wave-fit'); fitted.push(p); }
       if (bubble ? p === bubble.parentElement : i >= 6) break;
     }
 
-    const inst = { canvas, wrap, audio, info, w: wBars, dur: buf.duration, raf: 0, colors: null };
+    const off = new AbortController(), on = { signal: off.signal };
+    const inst = { canvas, wrap, audio, range, src, fitted, off, info, w: wBars, dur: wave.dur, raf: 0, colors: null, born: known || calm() ? 0 : performance.now() };
     instances.add(inst);
     const redraw = () => draw(inst);
-    audio.addEventListener('play', () => loop(inst));
-    ['pause', 'ended', 'seeked', 'timeupdate', 'loadedmetadata'].forEach((e) => audio.addEventListener(e, redraw));
-    range.addEventListener('input', redraw);
+    audio.addEventListener('play', () => loop(inst), on);
+    ['pause', 'ended', 'seeked', 'timeupdate', 'loadedmetadata'].forEach((e) => audio.addEventListener(e, redraw, on));
+    range.addEventListener('input', redraw, on);
     draw(inst);
+    if (inst.born || !audio.paused) loop(inst);
   }
 
   function scan() {
+    instances.forEach((i) => {
+      const now = srcOf(i.audio);
+      if (!i.canvas.isConnected || !i.audio.isConnected || (now && now !== i.src)) teardown(i);
+    });
     document.querySelectorAll('#chatPanel input[type="range"]:not([data-hg-wave])').forEach(enhance);
   }
 

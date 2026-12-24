@@ -8,7 +8,7 @@
 
 Ela só atua nas páginas da Huggy (`huggy.app`) e **não coleta nem envia nenhum dado**.
 
-> Versão atual: **1.1.2** · [Baixar a extensão (.zip)](Huggy-Modern-UI.zip) · [Instalar em 3 passos](#instalação-rápida-windows)
+> Versão atual: **1.2.0** · [Baixar a extensão (.zip)](Huggy-Modern-UI.zip) · [Instalar em 3 passos](#instalação-rápida-windows)
 
 ## Destaques
 
@@ -19,6 +19,7 @@ Ela só atua nas páginas da Huggy (`huggy.app`) e **não coleta nem envia nenhu
 - 📊 **Analítico** com menu fixo no tema, tabelas, filtros e mapa de calor legíveis no escuro.
 - 🏠 **Página inicial** com fundo em pattern e cards com leve efeito 3D.
 - 🔐 **Tela de login** renovada, com interruptor de tema e card de novidades da extensão.
+- ✨ **Animações suaves** em menus, janelas, mensagens novas e troca de tema (desligadas se o sistema pede menos movimento).
 - 🔤 Fonte *Plus Jakarta Sans* em toda a interface.
 
 ---
@@ -51,7 +52,7 @@ Funciona no **Google Chrome**, **Microsoft Edge**, **Brave** e outros navegadore
    1. Ligue a chave **Modo do desenvolvedor**, no canto superior direito.
    2. Clique em **Carregar sem compactação**.
    3. Na janela que abrir, clique na barra de endereço da janela, cole o caminho com `Ctrl+V`, tecle Enter e clique em **Selecionar pasta**.
-5. **Confira.** O cartão **Huggy Modern UI 1.1.2**, com o ícone roxo e rosa, aparece na lista, ativado.
+5. **Confira.** O cartão **Huggy Modern UI 1.2.0**, com o ícone roxo e rosa, aparece na lista, ativado.
 6. **Use.** Abra a [Huggy](https://www.huggy.app) (ou atualize com `F5`). Para trocar o tema, use o interruptor de sol e lua no menu lateral esquerdo, logo acima do ícone de ajuda.
 
 > A pasta `C:\Users\<seu usuário>\Extensoes\Huggy-Modern-UI` **não pode ser apagada nem movida** depois: o Chrome lê a extensão diretamente dela. A pasta que você baixou e extraiu no passo 2 pode ser apagada.
@@ -63,7 +64,7 @@ Funciona no **Google Chrome**, **Microsoft Edge**, **Brave** e outros navegadore
 3. No navegador, abra `chrome://extensions` (no Edge, `edge://extensions`; no Brave, `brave://extensions`).
 4. Ligue o **Modo do desenvolvedor**.
 5. Clique em **Carregar sem compactação** e selecione a pasta extraída, **a que contém o arquivo `manifest.json`** (não uma pasta acima dela).
-6. Confira o cartão **Huggy Modern UI 1.1.2** e atualize a página da Huggy com `F5`.
+6. Confira o cartão **Huggy Modern UI 1.2.0** e atualize a página da Huggy com `F5`.
 
 ### Opção 3 — Direto da pasta do repositório (para quem desenvolve)
 
@@ -97,7 +98,8 @@ Em `chrome://extensions`, clique em **Remover** no cartão da extensão.
 
 | Versão | Data | Download | Manual |
 |--------|------|----------|--------|
-| **1.1.2** (mais recente) | 12/12/2026 | [`Huggy-Modern-UI-v1.1.2.zip`](downloads/v1.1.2/Huggy-Modern-UI-v1.1.2.zip) | [`manual_resumido.txt`](downloads/v1.1.2/manual_resumido.txt) |
+| **1.2.0** (mais recente) | 24/12/2026 | [`Huggy-Modern-UI-v1.2.0.zip`](downloads/v1.2.0/Huggy-Modern-UI-v1.2.0.zip) | [`manual_resumido.txt`](downloads/v1.2.0/manual_resumido.txt) |
+| **1.1.2** | 12/12/2026 | [`Huggy-Modern-UI-v1.1.2.zip`](downloads/v1.1.2/Huggy-Modern-UI-v1.1.2.zip) | [`manual_resumido.txt`](downloads/v1.1.2/manual_resumido.txt) |
 | **1.1.1** | 12/12/2026 | [`Huggy-Modern-UI-v1.1.1.zip`](downloads/v1.1.1/Huggy-Modern-UI-v1.1.1.zip) | [`manual_resumido.txt`](downloads/v1.1.1/manual_resumido.txt) |
 | **1.1.0** | 12/12/2026 | [`Huggy-Modern-UI-v1.1.0.zip`](downloads/v1.1.0/Huggy-Modern-UI-v1.1.0.zip) | [`manual_resumido.txt`](downloads/v1.1.0/manual_resumido.txt) |
 | **1.0.1** | 12/12/2026 | [`Huggy-Modern-UI-v1.0.1.zip`](downloads/v1.0.1/Huggy-Modern-UI-v1.0.1.zip) | [`manual_resumido.txt`](downloads/v1.0.1/manual_resumido.txt) |
@@ -116,11 +118,11 @@ A extensão é propositalmente simples: **sem build, sem dependências e sem ser
 |--------|---------------|
 | Plataforma | **Extensão Chrome Manifest V3**, só com *content scripts* (permissões mínimas: `storage` e `alarms`; sem acesso a abas ou histórico) |
 | Linguagens | **JavaScript** puro (ES2020+, sem frameworks) e **CSS** puro |
-| Tema claro e escuro | Variáveis CSS (`--hg-*`) trocadas por um atributo `data-hg-theme` no `<html>`; escolha salva em `localStorage` |
+| Tema claro e escuro | Variáveis CSS (`--hg-*`) trocadas por um atributo `data-hg-theme` no `<html>`; escolha salva em `localStorage` e `chrome.storage` |
 | Seletores modernos | `:is()`, `:has()`, `:not()` e `[class*=…]` (a Huggy gera nomes de classe com hash, que mudam a cada deploy) |
 | Reagir à página | `MutationObserver`, porque a Huggy é uma aplicação de página única que redesenha a tela o tempo todo |
 | Forma de onda dos áudios | **Web Audio API** (`decodeAudioData`) para analisar o áudio e **Canvas 2D** para desenhar a onda; `fetch` na mesma URL que a Huggy já usa |
-| Tipografia | *Plus Jakarta Sans* (Google Fonts) |
+| Tipografia | *Plus Jakarta Sans*, incluída na extensão (licença OFL em `fonts/OFL.txt`) |
 | Ícone | Gerado com **Python** (Pillow e NumPy): degradê, brilho de vidro, sombra e profundidade |
 | Versionamento e distribuição | **Git** e **GitHub**; pacotes `.zip` por versão em `downloads/` e instalador `.bat` para Windows |
 
@@ -133,6 +135,9 @@ Arquivos principais de `extension/`:
 | `popup.html`, `popup.js`, `popup.css` | Popup da extensão: versão instalada e aviso de atualização |
 | `background.js` | Service worker: verifica o GitHub a cada 6 h e mostra o selo no ícone |
 | `update-core.js`, `update.html`, `update.js` | Lógica de versão, leitura do `.zip` e página que grava a atualização na pasta da extensão (File System Access API) |
+| `motion.css`, `motion.js` | Animações do painel e entrada das mensagens novas |
+| `fonts.css`, `fonts/` | Fonte *Plus Jakarta Sans* e a licença dela |
+| `ui.css` | Base visual do popup e da página de atualização |
 | `theme.js` | Interruptor de tema no menu lateral e persistência da escolha |
 | `contacts.js` | Contatos em tabela ou cards e botão "Ocultar sem nome" |
 | `audio-wave.js` | Forma de onda dos áudios do chat (silêncio e estouro) |
@@ -142,7 +147,7 @@ Arquivos principais de `extension/`:
 ## Inteligência artificial
 
 - **A extensão não usa IA ao ser executada.** Ela roda 100% no seu navegador e não chama nenhuma API de modelo de linguagem.
-- **Desenvolvimento assistido por IA:** as versões **0.3.0**, **1.0.0**, **1.0.1**, **1.1.0**, **1.1.1** e **1.1.2** foram desenvolvidas com o **Claude Code** (aplicativo desktop da Anthropic), usando o modelo **Claude Sonnet 5.5** (`claude-sonnet-5-5`). A IA ajudou a inspecionar a página da Huggy no navegador, medir o contraste dos textos, escrever e testar o CSS e o JavaScript, gerar o ícone e preparar os pacotes. O produto final foi conferido visualmente na própria Huggy.
+- **Desenvolvimento assistido por IA:** as versões **0.3.0**, **1.0.0**, **1.0.1**, **1.1.0**, **1.1.1** e **1.1.2** foram desenvolvidas com o **Claude Code** (aplicativo desktop da Anthropic), usando o modelo **Claude Sonnet 5.5** (`claude-sonnet-5-5`); a **1.2.0**, com o **Claude Opus 5.6** (`claude-opus-5-6`). A IA ajudou a inspecionar a página da Huggy no navegador, medir o contraste dos textos, escrever e testar o CSS e o JavaScript, gerar o ícone e preparar os pacotes. O produto final foi conferido visualmente na própria Huggy.
 - Os testes foram feitos por inspeção da página aberta (contraste de cores, capturas de tela e execução do código na página), sem suíte de testes automatizados.
 
 ## Estrutura do repositório
@@ -160,6 +165,11 @@ Extensao_Huggy/
 ## Changelog
 
 Resumo das últimas versões. O histórico completo está em [`CHANGELOG.md`](CHANGELOG.md).
+
+### 1.2.0 — 24/12/2026
+- Visual refinado e animações suaves em menus, janelas, mensagens novas e troca de tema.
+- Botão **Ações** das mensagens visível nos dois temas.
+- Extensão mais leve em Contatos e em conversas com muitos áudios.
 
 ### 1.1.2 — 12/12/2026
 - Botão **Atualizar agora** mais robusto: erros aparecem na tela e há link para baixar o `.zip`.
@@ -203,7 +213,7 @@ Resumo das últimas versões. O histórico completo está em [`CHANGELOG.md`](CH
 | Sintoma | O que fazer |
 |---------|-------------|
 | Nada mudou na Huggy | Atualize a página (`F5`) e confira, em `chrome://extensions`, se a extensão está **ativada**. |
-| Continua igual à versão antiga | Confirme que a versão no cartão da extensão em `chrome://extensions` é a **1.1.2** e clique em recarregar. |
+| Continua igual à versão antiga | Confirme que a versão no cartão da extensão em `chrome://extensions` é a **1.2.0** e clique em recarregar. |
 | Erro *"Arquivo de manifesto ausente ou ilegível"* | Você selecionou a pasta errada. Escolha a pasta que contém o `manifest.json` diretamente, não uma pasta acima dela. |
 | A extensão sumiu depois de mover a pasta | Carregue-a novamente (passo 3 da instalação). |
 | O instalador `.bat` não abriu o Chrome | Abra `chrome://extensions` manualmente; o caminho da pasta já está copiado (`Ctrl+V`). |
@@ -217,5 +227,5 @@ Resumo das últimas versões. O histórico completo está em [`CHANGELOG.md`](CH
 - Na tela de login, só muda o visual: **não lê nem guarda e-mail ou senha**.
 - Os áudios do chat são analisados (forma de onda) apenas no seu navegador, a partir do mesmo arquivo que a Huggy já carrega para tocá-los.
 - Guarda no próprio navegador apenas suas preferências (tema, modo de visualização de contatos e card de novidades recolhido).
-- Requisições adicionais: a fonte *Plus Jakarta Sans* (Google Fonts) e a verificação de versão em `raw.githubusercontent.com` (somente leitura, sem enviar nenhum dado seu).
+- Requisição adicional: a verificação de versão em `raw.githubusercontent.com` (somente leitura, sem enviar nenhum dado seu).
 - A atualização só grava arquivos na pasta que **você** escolher, e só depois de você clicar em **Atualizar agora**.

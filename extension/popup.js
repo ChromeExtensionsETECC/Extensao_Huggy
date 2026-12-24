@@ -5,20 +5,29 @@ $('repo').href = HG_REPO_URL;
 $('changes').href = HG_REPO_URL + '/blob/main/CHANGELOG.md';
 document.querySelectorAll('a').forEach(function (a) { a.target = '_blank'; });
 
+// texto com partes em negrito, sem innerHTML: o número da versão vem da internet
+function escrever(box, partes) {
+  box.replaceChildren.apply(box, partes.map(function (t, i) {
+    if (i % 2 === 0) return document.createTextNode(t);
+    var b = document.createElement('b'); b.textContent = t; return b;
+  }));
+}
+
 function mostrar(info) {
   var box = $('status');
   if (info.available) {
     box.className = 'card new';
-    box.innerHTML = '🎉 Nova versão disponível: <b>' + info.latest + '</b><br>Você está na ' + info.current + '.';
+    escrever(box, ['Nova versão disponível: ', info.latest, '. Você está na ' + info.current + '.']);
     $('update').hidden = false;
   } else {
     box.className = 'card ok';
-    box.innerHTML = '✅ Você está na versão mais recente (<b>' + info.current + '</b>).';
+    escrever(box, ['Você está na versão mais recente (', info.current, ').']);
     $('update').hidden = true;
   }
 }
 
 async function verificar() {
+  $('status').className = 'card'; $('status').textContent = 'Verificando atualizações…';
   $('check').disabled = true; $('check').textContent = 'Verificando…';
   try { mostrar(await hgCheck()); }
   catch (e) { $('status').className = 'card err'; $('status').textContent = 'Não consegui consultar o GitHub (' + e.message + '). Verifique a internet e tente de novo.'; }

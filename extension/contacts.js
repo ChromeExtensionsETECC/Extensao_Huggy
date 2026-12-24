@@ -12,6 +12,20 @@
   const ICON_TABLE = svg('<path d="M4 6h16M4 12h16M4 18h16"/>');
   const ICON_CARDS = svg('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>');
 
+  // Só escreve quando o texto muda: escrever sempre dispara o MutationObserver de novo e vira um laço sem fim
+  const setText = (node, text) => { if (node.textContent !== text) node.textContent = text; };
+
+  // Entrada em sequência das linhas/cards (visual em motion.css); só ao abrir a tela ou trocar a visualização
+  let enterTimer = 0;
+  function playEnter(table) {
+    table.querySelectorAll('tbody tr').forEach((tr, i) => tr.style.setProperty('--hg-i', Math.min(i, 14)));
+    table.classList.remove('hg-enter');
+    void table.offsetWidth;   // reinicia a animação
+    table.classList.add('hg-enter');
+    clearTimeout(enterTimer);
+    enterTimer = setTimeout(() => table.classList.remove('hg-enter'), 700);
+  }
+
   // Tabela de "Pessoas" = a que tem a coluna "Botão 'Iniciar chat'"
   function findPeopleTable() {
     for (const t of document.querySelectorAll('table')) {
@@ -56,6 +70,7 @@
       return;
     }
 
+    const changed = !table.classList.contains('hg-people') || table.dataset.hgView !== prefs.view;
     table.classList.add('hg-people');
     table.dataset.hgView = prefs.view;
     table.dataset.hgHideBlank = prefs.hideBlank ? '1' : '0';
@@ -80,11 +95,13 @@
         empty.querySelector('button').addEventListener('click', () => { prefs.hideBlank = false; save(); render(); });
         table.after(empty);
       }
-      empty.querySelector('span').textContent =
-        `${blank} contato${blank > 1 ? 's' : ''} sem nome ${blank > 1 ? 'estão ocultos' : 'está oculto'}. Use as setas para ver outras páginas.`;
+      setText(empty.querySelector('span'),
+        `${blank} contato${blank > 1 ? 's' : ''} sem nome ${blank > 1 ? 'estão ocultos' : 'está oculto'}. Use as setas para ver outras páginas.`);
     } else if (empty) {
       empty.remove();
     }
+
+    if (changed && rows.length) playEnter(table);
 
     let ctrl = document.querySelector('.hg-controls');
     if (!ctrl) {
@@ -93,11 +110,16 @@
       ctrl = buildControls();
       add.parentElement.insertBefore(ctrl, add);
     }
-    ctrl.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('is-active', b.dataset.view === prefs.view));
+    ctrl.querySelector('.hg-seg').dataset.active = prefs.view;   // posição da pílula deslizante
+    ctrl.querySelectorAll('[data-view]').forEach((b) => {
+      const on = b.dataset.view === prefs.view;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
     const sw = ctrl.querySelector('.hg-switch');
     sw.classList.toggle('is-on', prefs.hideBlank);
     sw.setAttribute('aria-checked', String(prefs.hideBlank));
-    ctrl.querySelector('.hg-count').textContent = blank ? String(blank) : '';
+    setText(ctrl.querySelector('.hg-count'), blank ? String(blank) : '');
   }
 
   let queued = false;

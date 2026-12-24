@@ -1,0 +1,8 @@
+/* Plus Jakarta Sans (licença OFL, ver fonts/OFL.txt) incluída na extensão: não depende do Google Fonts */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('chrome-extension://__MSG_@@extension_id__/fonts/PlusJakartaSans.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}

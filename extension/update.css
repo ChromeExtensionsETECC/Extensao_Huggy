@@ -1,15 +1,18 @@
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
-  color: #f1eeff; background: radial-gradient(circle at 20% 10%, #2b2058, #120f24 60%); }
-main { width: min(560px, 92vw); padding: 32px; border-radius: 20px; background: rgba(27,23,48,.9); border: 1px solid rgba(170,150,255,.3); text-align: center; }
-h1 { margin: 10px 0 4px; font-size: 22px; }
-.lead { color: #d6d3e8; margin: 0 0 18px; }
-.passos { text-align: left; color: #d6d3e8; padding-left: 22px; }
-code { background: rgba(170,150,255,.16); padding: 1px 6px; border-radius: 6px; }
-.acoes { display: flex; gap: 10px; justify-content: center; margin: 22px 0 10px; }
-button { padding: 11px 20px; border-radius: 12px; border: 1px solid rgba(170,150,255,.4); background: transparent; color: #f1eeff; font: inherit; cursor: pointer; }
-button:hover { background: rgba(170,150,255,.16); }
-button.primary { border: 0; background: linear-gradient(135deg, #e0457b, #7a4dff); font-weight: 600; }
-button:disabled { opacity: .5; cursor: default; }
-.msg { min-height: 24px; margin: 8px 0; }
+body { min-height: 100vh; display: grid; place-items: center; padding: 24px 0; font-size: 15px; line-height: 1.55; }
+main { width: min(560px, 92vw); padding: 36px; border-radius: 24px; background: rgba(27, 23, 48, .82); border: 1px solid var(--line); text-align: center;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .08) inset, 0 40px 90px -36px #000; animation: rise .24s var(--ease); }
+main > img { animation: pop .24s var(--ease) 60ms backwards; }
+h1 { margin: 12px 0 4px; font-size: 24px; }
+.lead { color: var(--soft); margin: 0 0 22px; }
+.passos { margin: 0; padding: 0; text-align: left; color: var(--soft); list-style: none; counter-reset: p; }
+.passos li { position: relative; padding: 0 0 14px 42px; counter-increment: p; }
+.passos li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; background: var(--pill); border: 1px solid var(--line-strong); }
+.passos li:not(:last-child)::after { content: ''; position: absolute; left: 13px; top: 30px; bottom: 4px; width: 1px; background: var(--line); }
+code { background: var(--pill); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0 16px; }
+.acoes button { padding: 12px 22px; }
+.barra { height: 6px; border-radius: 99px; background: var(--pill); overflow: hidden; animation: rise .2s var(--ease); }
+.barra i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--violet)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .25s var(--ease); }
+.msg { min-height: 24px; margin: 10px 0; }
 .msg.err { color: #ffb4b4; } .msg.ok { color: #8be0b4; }
-.nota { color: #bbb6d7; font-size: 12.5px; }
+.nota { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; }

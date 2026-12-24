@@ -40,9 +40,8 @@ aside[class*="LoginFrameContent_aside_"] {
   height: auto !important;
   overflow: hidden;
   border-radius: 28px;
+  /* as luzes coloridas ficam no ::before, em motion.css */
   background:
-    radial-gradient(120% 80% at 18% 8%, rgba(214, 36, 159, .30), transparent 55%),
-    radial-gradient(90% 70% at 92% 100%, rgba(109, 74, 255, .38), transparent 55%),
     linear-gradient(160deg, var(--hg-hero-a), var(--hg-hero-b)) !important;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .08) inset, 0 40px 90px -36px var(--hg-shadow);
 }
@@ -172,8 +171,9 @@ section[class*="LoginFrameContent_section"] {
   font-weight: 700 !important;
   letter-spacing: .01em;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 16px 30px -14px rgba(109, 74, 255, .75) !important;
-  transition: filter .15s, box-shadow .15s;
+  transition: filter .15s, box-shadow .15s, transform .15s cubic-bezier(.2, .8, .2, 1);
 }
+[class^="LoginCard_card"] [class*="Button_primary"][class*="Button_block"]:active:not([class*="Button_disabled"]) { transform: scale(.985); }
 [class^="LoginCard_card"] [class*="Button_primary"][class*="Button_block"]:hover:not([class*="Button_disabled"]) { filter: brightness(1.07); }
 [class^="LoginCard_card"] [class*="Button_primary"][class*="Button_block"][class*="Button_disabled"] {
   background: var(--hg-line-strong) !important;
@@ -298,9 +298,10 @@ section[class*="LoginFrameContent_section"] {
 .hg-cl-body {
   padding: 2px 18px 16px;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .3) transparent;
   border-top: 1px solid rgba(255, 255, 255, .12);
 }
-.hg-changelog.is-folded .hg-cl-body { display: none; }
 .hg-cl-entry { padding-top: 14px; }
 .hg-cl-entry-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .hg-cl-ver {

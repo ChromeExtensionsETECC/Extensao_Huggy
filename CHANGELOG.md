@@ -5,6 +5,23 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 O mesmo histórico aparece dentro da extensão, no card "Novidades" da tela de login (`extension/changelog.js`).
 
+## [1.2.0] — 2026-12-24
+
+### Adicionado
+- **Animações suaves** nas mensagens novas, janelas, contatos, tela de login e troca de tema; menus suspensos abrem com um desenrolar leve. Tudo é desligado quando o sistema pede menos movimento.
+- Barra de progresso na página de atualização.
+
+### Alterado
+- Visual refinado nos dois temas: sombras e fundo do chat mais leves, textos de apoio mais legíveis.
+- O tema escolhido no login agora vale também no painel.
+- A fonte *Plus Jakarta Sans* vem dentro da extensão, sem requisição ao Google Fonts.
+
+### Corrigido
+- **Botão "Ações"** ao lado das mensagens (e as opções do menu dele) voltou a ficar visível nos temas claro e escuro.
+- Contatos: a tela era redesenhada sem parar, mesmo sem uso.
+- Áudios: a extensão não guarda mais o áudio inteiro na memória, só o desenho da onda.
+- Link para baixar o `.zip` na página de atualização.
+
 ## [1.1.2] — 2026-12-12
 
 ### Corrigido

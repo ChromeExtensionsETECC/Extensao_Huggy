@@ -4,7 +4,6 @@
   // Tela de login da Huggy (classes LoginFrameContent_*). Este script só faz alguma coisa quando ela existe:
   //  - interruptor de tema (claro/escuro) no canto superior direito
   //  - card "Novidades da extensão" no painel esquerdo, com o histórico de changelog.js
-  const THEME_KEY = 'hg-theme';
   const FOLD_KEY = 'hg-changelog-folded';
   const LOGIN_SEL = '[class*="LoginFrameContent_main"]';
 
@@ -13,9 +12,6 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} },
   };
 
-  const currentTheme = () => (document.documentElement.getAttribute('data-hg-theme') === 'dark' ? 'dark' : 'light');
-  const applyTheme = (t) => document.documentElement.setAttribute('data-hg-theme', t);
-
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -23,8 +19,6 @@
     return n;
   };
 
-  const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-  const MOON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
   const SPARK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zm7 11l.9 2.6 2.6.9-2.6.9L19 20l-.9-2.6-2.6-.9 2.6-.9L19 13z"/></svg>';
   const CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>';
   const EXTERNAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
@@ -32,24 +26,7 @@
   // ---------- interruptor de tema ----------
   function buildTools() {
     const wrap = el('div', 'hg-login-tools');
-    const btn = el('button', 'hg-theme-switch');
-    btn.type = 'button';
-    btn.setAttribute('role', 'switch');
-    btn.setAttribute('aria-label', 'Modo escuro');
-    btn.innerHTML = `<span class="hg-ts-ico hg-ts-sun">${SUN}</span><span class="hg-ts-ico hg-ts-moon">${MOON}</span><span class="hg-ts-thumb"></span>`;
-    const sync = () => {
-      const dark = currentTheme() === 'dark';
-      btn.setAttribute('aria-checked', String(dark));
-      btn.title = dark ? 'Modo escuro (clique para o claro)' : 'Modo claro (clique para o escuro)';
-    };
-    btn.addEventListener('click', () => {
-      const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      store.set(THEME_KEY, next);
-      applyTheme(next);
-      sync();
-    });
-    sync();
-    wrap.appendChild(btn);
+    wrap.appendChild(window.hgThemeSwitch());   // criado e sincronizado pelo theme.js
     return wrap;
   }
 
@@ -120,7 +97,9 @@
       a.querySelector('.hg-cl-ext').innerHTML = EXTERNAL;
       body.appendChild(a);
     }
-    card.appendChild(body);
+    const wrap = el('div', 'hg-cl-wrap');   // anima a altura ao recolher/expandir
+    wrap.appendChild(body);
+    card.appendChild(wrap);
     return card;
   }
 
@@ -149,13 +128,4 @@
   };
   new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
   schedule();
-
-  // mantém várias abas sincronizadas
-  window.addEventListener('storage', (e) => {
-    if (e.key !== THEME_KEY) return;
-    const t = store.get(THEME_KEY);
-    if (t === 'dark' || t === 'light') applyTheme(t);
-    const sw = document.querySelector('.hg-login-tools .hg-theme-switch');
-    if (sw) sw.setAttribute('aria-checked', String(currentTheme() === 'dark'));
-  });
 })();

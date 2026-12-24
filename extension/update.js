@@ -1,7 +1,26 @@
 var $ = function (id) { return document.getElementById(id); };
 var current = chrome.runtime.getManifest().version;
 
+// link do .zip: aqui e não na página, porque o Chrome bloqueia script embutido em extensões
+$('zip').href = HG_ZIP_URL;
+
 function msg(t, cls) { $('msg').textContent = t; $('msg').className = 'msg ' + (cls || ''); }
+
+// barra de progresso: 0 a 100, ou null para esconder
+function progresso(p) {
+  $('barra').hidden = p == null;
+  if (p == null) return;
+  $('barra').firstElementChild.style.transform = 'scaleX(' + p / 100 + ')';
+  $('barra').setAttribute('aria-valuenow', Math.round(p));
+}
+
+// "Versão instalada: <b>x</b>" sem innerHTML: o número da versão vem da internet
+function resumo(partes) {
+  $('resumo').replaceChildren.apply($('resumo'), partes.map(function (t, i) {
+    if (i % 2 === 0) return document.createTextNode(t);
+    var b = document.createElement('b'); b.textContent = t; return b;
+  }));
+}
 
 // guarda a pasta escolhida (IndexedDB) para as próximas atualizações
 function db() {
@@ -61,7 +80,7 @@ async function atualizar(forcarEscolha) {
   $('go').disabled = true; $('troca').disabled = true;
   try {
     var dir = await obterPasta(forcarEscolha);
-    msg('Baixando a versão nova…');
+    msg('Baixando a versão nova…'); progresso(10);
     var r = await fetch(HG_ZIP_URL, { cache: 'no-store' });
     if (!r.ok) throw new Error('GitHub respondeu ' + r.status);
     var files = await hgUnzip(await r.arrayBuffer());
@@ -70,14 +89,18 @@ async function atualizar(forcarEscolha) {
     var novo = JSON.parse(new TextDecoder().decode(man.data));
     if (novo.name !== 'Huggy Modern UI') throw new Error('Pacote inesperado.');
     if (hgCompare(novo.version, current) <= 0) throw new Error('O pacote do GitHub (' + novo.version + ') não é mais novo que a versão instalada (' + current + ').');
-    msg('Gravando ' + files.length + ' arquivos…');
+    msg('Gravando ' + files.length + ' arquivos…'); progresso(30);
     // manifest por último: se algo falhar no meio, a extensão antiga continua consistente
     var ordem = files.filter(function (f) { return f !== man; }).concat([man]);
-    for (var i = 0; i < ordem.length; i++) await gravar(dir, ordem[i].name, ordem[i].data);
+    for (var i = 0; i < ordem.length; i++) {
+      await gravar(dir, ordem[i].name, ordem[i].data);
+      progresso(30 + 70 * (i + 1) / ordem.length);
+    }
     msg('Pronto! Atualizado para a versão ' + novo.version + '. Recarregando a extensão…', 'ok');
     await chrome.storage.local.remove('hgUpdate');
     setTimeout(function () { chrome.runtime.reload(); }, 1200);
   } catch (e) {
+    progresso(null);
     if (e && e.name === 'AbortError') msg('Seleção de pasta cancelada.');
     else msg('Não foi possível atualizar: ' + (e && e.message || e), 'err');
     $('go').disabled = false; $('troca').disabled = false;
@@ -96,9 +119,9 @@ window.addEventListener('unhandledrejection', function (ev) { msg('Erro: ' + (ev
   try {
     var info = await hgCheck();
     if (info.available) {
-      $('resumo').innerHTML = 'Versão instalada: <b>' + current + '</b> → nova versão: <b>' + info.latest + '</b>';
+      resumo(['Versão instalada: ', current, ' → nova versão: ', info.latest]);
     } else {
-      $('resumo').innerHTML = 'Você já está na versão mais recente (<b>' + current + '</b>).';
+      resumo(['Você já está na versão mais recente (', current, ').']);
       $('go').disabled = true;
     }
   } catch (e) { $('resumo').textContent = 'Não consegui consultar o GitHub.'; msg(e.message, 'err'); }

@@ -1,0 +1,27 @@
+/* Base comum do popup e da página de atualização */
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('fonts/PlusJakartaSans.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --primary: #d6249f; --violet: #6d4aff; --ink: #f1eeff; --soft: #d6d3e8; --muted: #b3aed0;
+  --line: rgba(170, 150, 255, .22); --line-strong: rgba(170, 150, 255, .42); --pill: rgba(170, 150, 255, .12);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; background-color: #120f24;
+  background-image: radial-gradient(90% 70% at 0 0, rgba(214, 36, 159, .24), transparent 60%), radial-gradient(90% 80% at 100% 100%, rgba(109, 74, 255, .3), transparent 60%); }
+h1 { font-weight: 800; letter-spacing: -.02em; }
+button { border-radius: 12px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+  transition: background .15s, filter .15s, transform .15s var(--ease), opacity .15s; }
+button:hover:not(:disabled) { background: var(--pill); }
+button:active:not(:disabled) { transform: scale(.975); }
+button.primary { border: 0; color: #fff; font-weight: 700; background: linear-gradient(135deg, var(--primary), var(--violet)); box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 12px 24px -14px rgba(109, 74, 255, .9); }
+button.primary:hover:not(:disabled) { background: linear-gradient(135deg, var(--primary), var(--violet)); filter: brightness(1.1); }
+button:disabled { opacity: .5; cursor: default; }
+a { color: #cbbcff; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid #cbbcff; outline-offset: 2px; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
